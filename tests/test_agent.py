@@ -69,16 +69,25 @@ def policy_result(groups):
 
 def answer(groups, *, requires_order=False, topic="cancellation", evidence_ids=None):
     ids = evidence_ids or [h.source.evidence_id for h in policy_result(groups).hits]
+    # Normal control-flow fixtures honor the reviewed quote contract. Dedicated
+    # omission tests replay the unchanged historical proposals instead.
+    quotes = [
+        hit.source.excerpt.splitlines()[0]
+        for hit in policy_result(groups).hits
+        if hit.source.rule_group_id == "shipping-options"
+    ]
+    text = " ".join(quotes) or "실제 근거 범위의 정책 안내"
     return action(
         "finish",
         requires_order=requires_order,
         topic=topic,
         status="answered",
-        applied_policies=[AppliedPolicy(text="실제 근거 범위의 정책 안내", evidence_ids=ids)],
+        applied_policies=[AppliedPolicy(text=text, evidence_ids=ids)],
         recommendation=Recommendation(
             text="상담원이 근거를 확인하고 신청 방향을 안내합니다.", evidence_ids=ids
         ),
-        draft_reply="확인한 정책에 따라 신청 방향을 안내드립니다. 처리를 실행하지 않았습니다.",
+        draft_reply=" ".join(quotes)
+        or "확인한 정책에 따라 신청 방향을 안내드립니다. 처리를 실행하지 않았습니다.",
     )
 
 

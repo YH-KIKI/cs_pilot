@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+from app.agent.conditions import RULES_PATH
 from app.agent.evaluation import LimitRequestDecider, check_case, fixture_search
 from app.agent.model import PROMPT_VERSION, model_context
 from app.agent.service import get_consultation_engine
@@ -112,6 +113,7 @@ def main():
         "seed_version": suite["seed_version"],
         "model": get_settings().openai_model,
         "prompt_version": PROMPT_VERSION,
+        "policy_condition_rules_sha256": digest(RULES_PATH.read_bytes()),
         "agent_code_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in code_paths},
         "status": "running",
         "cases": [],
@@ -144,6 +146,11 @@ def main():
             for key in ("input_tokens", "output_tokens", "total_tokens")
         },
         "semantic_review": "pending_manual_review",
+        "policy_condition_review_required": [
+            r["case_id"] for r in report["cases"]
+            if r["evaluation"]["policy_condition_review"]["status"]
+            in {"review_required", "rules_unavailable"}
+        ],
         "actual_cost_and_embedding_tokens": "not_collected",
     }
     write_json(output, report)

@@ -1,12 +1,13 @@
 import json
 from zoneinfo import ZoneInfo
 
+from app.agent.conditions import policy_quote_requirements
 from app.agent.evidence import related_policy_requirements
 from app.agent.models import AgentState, NextAction
 from app.config import get_settings
 from app.schemas import OrderStatus
 
-PROMPT_VERSION = "cs-agent-v9"
+PROMPT_VERSION = "cs-agent-v11"
 
 ORDER_STATUS_LABELS: dict[OrderStatus, str] = {
     "received": "주문 접수",
@@ -81,6 +82,12 @@ answered로 답할 때는 관련 정책의 조건·예외도 설명하고 applie
 영수증·최초 상태/구성품·구입 국가/지역·소프트웨어 제외·보안 기능 조건을 빠뜨리지 않는다.
 관련 근거가 이미 sources에 있으면 재검색 없이 보완하고, 없으면 남은 한도 안에서 검색한다.
 ID만 덧붙이지 말고 적용 정책과 고객 초안에 관련 조건·예외를 원문 범위에서 요약한다.
+policy_quote_requirements는 검수된 원문 구간과 서버 출력 범위를 가리킨다. 검색 후보
+전체를 답변에 적용하는 목록이 아니다. output_owner=server인 근거만 적용하는 일반
+정책 답변은 서버가 적용 설명·추천·고객 초안을 검수 구간으로 구성한다. 원문을 그대로
+복사하기 위한 추가 판단은 필요 없다. 모델은 질문에 필요한 근거와 상태를 선택한다.
+검수 구간 밖의 상세 정보나 주문별/혼합 판단이 필요하면 이 구간만으로 답할 수 있다고
+판단하지 않는다. verified=false인 출처로 확정하지 말고 안전하게 보류한다.
 draft_reply는 고객용 초안이며 실행/승인이 완료됐다고 쓰지 않는다. 부족하면
 needs_information과 구체적 missing_fields를 반환한다. 근거 부족은 insufficient_evidence.
 도구 행동일 때 status/recommendation/draft_reply는 null, 나머지 출력 목록은 비워둔다.
@@ -121,6 +128,7 @@ def model_context(state: AgentState) -> dict:
         "order_status_facts": status_facts,
         "sources": [source.model_dump(mode="json") for source in state["sources"]],
         "related_policy_requirements": related_policy_requirements(state["sources"]),
+        "policy_quote_requirements": policy_quote_requirements(state["sources"]),
         "tool_events": [event.model_dump(mode="json") for event in state["tool_events"]],
         "llm_calls": state["llm_calls"],
         "requires_order": state["requires_order"],

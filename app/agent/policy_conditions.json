@@ -1,0 +1,15 @@
+{
+  "version": "reviewed-quotes-v1",
+  "rules": [
+    {
+      "requirement_id": "shipping-options.cost-and-availability",
+      "rule_group_id": "shipping-options",
+      "document_id": "apple-kr-shipping",
+      "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+      "text_sha256": "578f88cc5c91233c28463110b6665aa90c19004909108620711a683254ca451b",
+      "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+      "paragraph_index": 0,
+      "output_scope": "general_policy_only"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from app.agent.conditions import review_policy_conditions
 from app.agent.models import NextAction
 from app.config import ROOT
 from app.consultation_contract import ConsultationResponse, PolicySource
@@ -150,6 +151,7 @@ def check_case(case: dict, response: ConsultationResponse, reference: datetime) 
         "actual_tool_counts": counts,
         "actual_applied_groups": sorted(applied_groups),
         "actual_elapsed_days": elapsed,
+        "policy_condition_review": review_policy_conditions(response),
         "semantic_checklist": {
             "must_include": expected["must_include"],
             "must_not_include": expected["must_not_include"],

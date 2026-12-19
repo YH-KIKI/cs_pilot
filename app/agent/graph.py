@@ -10,6 +10,7 @@ from app.agent.cancellation import (
     constrain_online_cancellation,
     needs_partial_cancellation_reconsideration,
 )
+from app.agent.conditions import project_reviewed_policy, review_policy_conditions
 from app.agent.evidence import missing_related_rule_groups
 from app.agent.models import AgentState, NextAction
 from app.consultation_contract import (
@@ -219,6 +220,27 @@ class ConsultationEngine:
                                     "insufficient_evidence",
                                     "정책의 관련 조건·예외를 함께 적용하지 못했습니다. "
                                     "검색된 출처를 상담원이 확인해 주세요.",
+                                )
+                        else:
+                            projection = project_reviewed_policy(response)
+                            if projection.reason != "not_applicable":
+                                self.response_normalizations.append(
+                                    "policy_output." + projection.reason
+                                )
+                            response = projection.response
+                            review = review_policy_conditions(response)
+                            if review["status"] == "rules_unavailable":
+                                response = terminal_response(
+                                    current,
+                                    "system_error",
+                                    "정책 조건 검수 자료를 확인하지 못했습니다.",
+                                )
+                            elif review["status"] == "review_required":
+                                # Server-owned output cannot be repaired by more prose.
+                                response = terminal_response(
+                                    current,
+                                    "system_error",
+                                    "검수된 정책 출력의 일관성을 확인하지 못했습니다.",
                                 )
         else:
             route = "lookup" if decision.action == "lookup_order" else "search"
