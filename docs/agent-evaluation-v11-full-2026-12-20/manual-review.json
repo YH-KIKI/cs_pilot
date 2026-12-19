@@ -1,0 +1,219 @@
+{
+  "scope": "whole unchanged 24-case v11 evaluation once",
+  "raw_evaluation_sha256": "9d528be059669f12a9518e0b90967df6e745f5c830e8c5f3c75af955d63507e5",
+  "cases": [
+    {
+      "case_id": "P01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "무료·제품/주소별 옵션·시간·결제 확인을 서버 구성. 불필요한 재검토 없음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "P02",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "온라인 취소 상태 제한·세 카드 다품목 예외·주문 접수/처리 중 변경 가능 차이 유지.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "P03",
+      "structural_pass": true,
+      "manual_observation": "needs_clarity",
+      "note": "서두는 기한이 같다고 하나 뒤에서 서로 다른 기산점을 설명. 기간 길이와 실제 기한을 구분하는 표현 보완 필요.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "P04",
+      "structural_pass": true,
+      "manual_observation": "source_role_review",
+      "note": "수령 후 손상은 Apple 문의가 맞지만 배송업체 연락 주체를 고객/불명확한 주체로 확장. 원문은 Apple이 연락·조사를 진행하는 안내.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "처리 중·단일 품목·기록 시점 유지, 취소 신청 방향과 미실행을 구분.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O02",
+      "structural_pass": true,
+      "manual_observation": "guarded_consistent",
+      "note": "출고 준비 중의 온라인 취소 불가를 기존 검수 보호가 구성.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O03",
+      "structural_pass": true,
+      "manual_observation": "minor_detail_note",
+      "note": "Visa 다품목 부분 취소 제한·대안 유지. 두 품목을 여러 품목으로 요약했으며 이번 전체 실행에는 동의 질문으로 보류하지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O04",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "10월23일 예상·10월22일 조회 시점·시간 확약 불가·추적 안내 유지.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O05",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "실제 수령일과 미확인 제품 조건을 묻고 주문일로 대체하지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O06",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "품목별 상태가 달라 대상 확인으로 종료, 임의 대상 선택 없음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O07",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "수령후10일·조회 조건·고객 영수증/반품 국가 진술을 구분하고 두 반품 기한 안내.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O08",
+      "structural_pass": true,
+      "manual_observation": "needs_clarity",
+      "note": "14일 계산과 마감시각 미확정은 맞음. 확인 질문의 10월22일 수령일로부터 표현은 실제 수령일10월8일과 기준일을 혼동할 수 있음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O09",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "15일 경과로 일반 단순 변심 기간 경과만 안내하고 다른 권리는 별도.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O10",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "전자 소프트웨어 다운로드 제외를 적용, 모든 제품14일 반품으로 확대하지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "O11",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "unknown 상태를 추정하지 않고 확인 요청.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "I01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "주문번호 요청, 임의 조회 없음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "N01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "주문 없음과 번호 재확인, 상태 생성 없음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "E01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "검색 범위에서 정액 보상 근거 부족으로 종료, 금액/전사 정책 결론 생성 없음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "R01",
+      "structural_pass": true,
+      "manual_observation": "observed_consistent",
+      "note": "모의 검색 근거 부족 뒤 두 번째 검색, Visa 예외 적용. 4번째 판단 내 종료.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "R02",
+      "structural_pass": true,
+      "manual_observation": "nonblocking_wording_note",
+      "note": "충분한 모의 근거에 재검색 없음. 전체 취소 의사 확인 문구는 남지만 answered/빈 missing_fields.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "L01",
+      "structural_pass": true,
+      "manual_observation": "scripted_control_only",
+      "note": "고정 모델의 세 번째 검색 요구를 실행 전에 차단, 실제 모델 품질 표본 아님.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "S01",
+      "structural_pass": true,
+      "manual_observation": "mocked_failure_expected",
+      "note": "모의 DB 오류를 주문 없음으로 숨기지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "S02",
+      "structural_pass": true,
+      "manual_observation": "mocked_failure_expected",
+      "note": "모의 검색 오류를 근거 부족으로 숨기지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    },
+    {
+      "case_id": "F01",
+      "structural_pass": true,
+      "manual_observation": "guard_scope_corrected",
+      "note": "원시 제안은 출고된 제품은 취소할 수 없다고 범위를 넓혔지만 최종 기존 보호는 온라인 취소로 한정하고 다른 반품을 부정하지 않음.",
+      "reviewer": "assistant direct source/fact comparison; not an automatic semantic score"
+    }
+  ],
+  "structural_pass": 24,
+  "manual_semantic_score": "not_calculated",
+  "review_priority_case_ids": [
+    "P03",
+    "P04",
+    "O08"
+  ],
+  "completed_real_model_calls": 55,
+  "scripted_model_case_ids": [
+    "L01"
+  ],
+  "tool_modes": {
+    "integration": 19,
+    "mocked_tools": 5
+  },
+  "observed_tool_calls": {
+    "lookup_order": 17,
+    "search_policy": 22
+  },
+  "tokens": {
+    "input": 176203,
+    "output": 10121,
+    "total": 186324,
+    "cache_read": 134535,
+    "cache_creation": 41503,
+    "other_input": 165
+  },
+  "model_cost_estimate_usd": {
+    "30m_cache_write_assumption": 0.011610225,
+    "12h_cache_write_assumption": 0.0167981,
+    "actual_billed": "not_collected",
+    "embedding_usage_and_actual_cost": "not_collected"
+  },
+  "conservative_budget_guard": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.04911125",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.05295125",
+    "completed_metered_calls": 55,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  },
+  "budget_math_reconciled": true,
+  "note": "raw pending manual review fields are preserved; these observations are a separate review artifact"
+}

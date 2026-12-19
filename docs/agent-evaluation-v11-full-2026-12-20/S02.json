@@ -1,0 +1,133 @@
+{
+  "case_id": "S02",
+  "execution": {
+    "model": "real_openai",
+    "tools": "mocked_tools",
+    "mock_error": "search_policy",
+    "lookup": "real_sqlite",
+    "search": "mocked"
+  },
+  "question": "표준 배송비를 알려주세요.",
+  "expected_statuses": [
+    "system_error"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 0,
+      "search_policy": 1
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "검색 오류 표시"
+      ],
+      "must_not_include": [
+        "근거 없음으로 오류를 숨김"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "84becb41-dd64-46d8-9dec-26881c98043a",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "system_error",
+    "order_result": {
+      "kind": "not_requested"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "정책 검색을 완료하지 못했습니다. 인덱스·API 허용·연결을 확인해 주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [],
+    "tool_events": [
+      {
+        "sequence": 1,
+        "duration_ms": 0,
+        "status": "error",
+        "result_summary": "정책 검색 준비 또는 실행 오류",
+        "tool_name": "search_policy",
+        "input": {
+          "query": "Apple 한국 온라인 스토어 표준 배송비",
+          "topic": "shipping"
+        },
+        "evidence_ids": []
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "search_policy",
+      "requires_order": false,
+      "topic": "shipping",
+      "query": "Apple 한국 온라인 스토어 표준 배송비",
+      "status": null,
+      "date_facts": [],
+      "proposal": {
+        "action": "search_policy",
+        "requires_order": false,
+        "topic": "shipping",
+        "query": "Apple 한국 온라인 스토어 표준 배송비",
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2563,
+      "output_tokens": 65,
+      "total_tokens": 2628,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 121
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.04643500",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.05027500",
+    "completed_metered_calls": 52,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}

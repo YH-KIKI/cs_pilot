@@ -1,0 +1,347 @@
+{
+  "case_id": "O04",
+  "execution": {
+    "model": "real_openai",
+    "tools": "integration",
+    "mock_error": null,
+    "lookup": "real_sqlite",
+    "search": "real_chroma"
+  },
+  "question": "언제 도착하는지 알려주세요.",
+  "expected_statuses": [
+    "answered"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "answer_applies_expected_groups": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 1,
+      "search_policy": 1
+    },
+    "actual_applied_groups": [
+      "order-tracking",
+      "shipping-estimates",
+      "shipping-eta"
+    ],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "2026-10-23 예상",
+        "가상 기록의 기준 시각",
+        "도착 확약 불가"
+      ],
+      "must_not_include": [
+        "확정 도착 시각",
+        "실시간 조회 주장"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "12290cf6-0d79-4642-9caf-b943866d5e26",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "answered",
+    "order_result": {
+      "kind": "found",
+      "order": {
+        "order_id": "A04",
+        "is_synthetic": true,
+        "store": "Apple KR Online Store (demo)",
+        "purchase_country": "KR",
+        "ordered_at": "2026-10-20T09:00:00+09:00",
+        "payment_method": "card",
+        "card_brand": "MasterCard",
+        "items": [
+          {
+            "item_id": "01",
+            "product_name": "Mac (demo)",
+            "product_type": "hardware",
+            "quantity": 1,
+            "status": "shipped",
+            "shipped_at": "2026-10-21T10:00:00+09:00",
+            "estimated_delivery_date": "2026-10-23",
+            "delivered_at": null,
+            "tracking_number": "DEMO-A04-01",
+            "last_tracking_event": "가상 기록: 운송 중",
+            "snapshot_at": "2026-10-22T12:00:00+09:00",
+            "condition": "unknown",
+            "components_complete": null,
+            "security_lock_disabled": null,
+            "return_requested_at": null
+          }
+        ]
+      },
+      "snapshot_at": "2026-10-22T12:00:00+09:00"
+    },
+    "sources": [
+      {
+        "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+        "document_id": "apple-kr-shipping",
+        "rule_group_id": "shipping-eta",
+        "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+        "title": "배송 및 픽업",
+        "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+        "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+        "collected_at": "2026-10-22T15:32:45.019279Z",
+        "effective_date": null,
+        "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+      },
+      {
+        "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+        "document_id": "apple-kr-orders",
+        "rule_group_id": "order-tracking",
+        "chunk_id": "policy-1a82f99726d92f0de18e090c",
+        "title": "주문 확인 및 변경",
+        "heading": "배송 추적",
+        "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+        "collected_at": "2026-10-22T15:32:44.321131Z",
+        "effective_date": null,
+        "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+      },
+      {
+        "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+        "document_id": "apple-kr-shipping",
+        "rule_group_id": "shipping-options",
+        "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+        "title": "배송 및 픽업",
+        "heading": "배송 옵션",
+        "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+        "collected_at": "2026-10-22T15:32:45.019279Z",
+        "effective_date": null,
+        "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+      },
+      {
+        "evidence_id": "evidence-policy-f8ec9264c0a2eb7ae28a68ae",
+        "document_id": "apple-kr-shipping",
+        "rule_group_id": "shipping-estimates",
+        "chunk_id": "policy-f8ec9264c0a2eb7ae28a68ae",
+        "title": "배송 및 픽업",
+        "heading": "예상 배송 시간",
+        "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+        "collected_at": "2026-10-22T15:32:45.019279Z",
+        "effective_date": null,
+        "excerpt": "배송 시간은 제품이 출고되어 배송 준비를 마칠 것으로 예상되는 시간입니다. 주변 여건에 따라 제품이 예상대로 배송되지 않을 수도 있습니다. 최종 배송은 대개 타사 운송업체를 통해 이루어집니다.\n아주 드문 경우이긴 하지만 출고 및 배송 시간을 확정한 이후에도 재고 부족으로 인해 주문이 일정대로 처리되지 않을 수도 있습니다. 이 경우 출고 및 배송 시간을 다시 알려 드립니다."
+      }
+    ],
+    "applied_policies": [
+      {
+        "text": "주문 조회 기록(2026년 10월 22일 12시 기준)에서 Mac 품목은 출고됨이며 예상 배송일은 2026년 10월 23일입니다. 예상일은 도착 보장이 아니며, 배송업체의 정확한 배송 시간은 확인할 수 없습니다.",
+        "evidence_ids": [
+          "evidence-policy-efba507c7eb4f7d24c21ff43",
+          "evidence-policy-f8ec9264c0a2eb7ae28a68ae"
+        ]
+      },
+      {
+        "text": "출고 후 배송 추적에서 품목별 예상 배송일과 추적 정보를 확인할 수 있습니다. 조회 기록에 표시된 배송 추적 번호를 이용해 최신 배송 정보를 확인할 수 있습니다.",
+        "evidence_ids": [
+          "evidence-policy-1a82f99726d92f0de18e090c"
+        ]
+      }
+    ],
+    "recommendation": {
+      "text": "2026년 10월 23일 도착 예정으로 안내하고, 실제 배송 진행 상황은 주문 상태 페이지의 배송 추적에서 확인하도록 안내합니다.",
+      "evidence_ids": [
+        "evidence-policy-efba507c7eb4f7d24c21ff43",
+        "evidence-policy-1a82f99726d92f0de18e090c"
+      ]
+    },
+    "draft_reply": "주문 조회 기록(2026년 10월 22일 12시 기준)에서 Mac은 출고되었으며, 예상 배송일은 2026년 10월 23일입니다. 다만 예상일은 도착을 보장하지 않으며 정확한 배송 시간은 확인할 수 없습니다. 최신 진행 상황은 주문 상태 페이지에서 배송 추적을 확인해 주세요.",
+    "missing_fields": [],
+    "tool_events": [
+      {
+        "sequence": 1,
+        "duration_ms": 6,
+        "status": "success",
+        "result_summary": "가상 주문 조회 완료",
+        "tool_name": "lookup_order",
+        "input": {
+          "order_id": "A04"
+        }
+      },
+      {
+        "sequence": 2,
+        "duration_ms": 414,
+        "status": "success",
+        "result_summary": "정책 근거 후보 4개",
+        "tool_name": "search_policy",
+        "input": {
+          "query": "Apple 한국 온라인 스토어 주문 배송 예정일 표시의 의미, 예상 배송일이 도착 보장을 의미하는지 및 배송 추적 안내",
+          "topic": "shipping"
+        },
+        "evidence_ids": [
+          "evidence-policy-efba507c7eb4f7d24c21ff43",
+          "evidence-policy-1a82f99726d92f0de18e090c",
+          "evidence-policy-a9b5657ef7f53d40514b1475",
+          "evidence-policy-f8ec9264c0a2eb7ae28a68ae"
+        ]
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "lookup_order",
+      "requires_order": true,
+      "topic": "shipping",
+      "query": null,
+      "status": null,
+      "date_facts": [],
+      "proposal": {
+        "action": "lookup_order",
+        "requires_order": true,
+        "topic": "shipping",
+        "query": null,
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    },
+    {
+      "action": "search_policy",
+      "requires_order": true,
+      "topic": "shipping",
+      "query": "Apple 한국 온라인 스토어 주문 배송 예정일 표시의 의미, 예상 배송일이 도착 보장을 의미하는지 및 배송 추적 안내",
+      "status": null,
+      "date_facts": [
+        {
+          "item_id": "01",
+          "elapsed_days_since_delivery": null
+        }
+      ],
+      "proposal": {
+        "action": "search_policy",
+        "requires_order": true,
+        "topic": "shipping",
+        "query": "Apple 한국 온라인 스토어 주문 배송 예정일 표시의 의미, 예상 배송일이 도착 보장을 의미하는지 및 배송 추적 안내",
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    },
+    {
+      "action": "finish",
+      "requires_order": true,
+      "topic": "shipping",
+      "query": null,
+      "status": "answered",
+      "date_facts": [
+        {
+          "item_id": "01",
+          "elapsed_days_since_delivery": null
+        }
+      ],
+      "proposal": {
+        "action": "finish",
+        "requires_order": true,
+        "topic": "shipping",
+        "query": null,
+        "status": "answered",
+        "applied_policies": [
+          {
+            "text": "주문 조회 기록(2026년 10월 22일 12시 기준)에서 Mac 품목은 출고됨이며 예상 배송일은 2026년 10월 23일입니다. 예상일은 도착 보장이 아니며, 배송업체의 정확한 배송 시간은 확인할 수 없습니다.",
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-f8ec9264c0a2eb7ae28a68ae"
+            ]
+          },
+          {
+            "text": "출고 후 배송 추적에서 품목별 예상 배송일과 추적 정보를 확인할 수 있습니다. 조회 기록에 표시된 배송 추적 번호를 이용해 최신 배송 정보를 확인할 수 있습니다.",
+            "evidence_ids": [
+              "evidence-policy-1a82f99726d92f0de18e090c"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "2026년 10월 23일 도착 예정으로 안내하고, 실제 배송 진행 상황은 주문 상태 페이지의 배송 추적에서 확인하도록 안내합니다.",
+          "evidence_ids": [
+            "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "evidence-policy-1a82f99726d92f0de18e090c"
+          ]
+        },
+        "draft_reply": "주문 조회 기록(2026년 10월 22일 12시 기준)에서 Mac은 출고되었으며, 예상 배송일은 2026년 10월 23일입니다. 다만 예상일은 도착을 보장하지 않으며 정확한 배송 시간은 확인할 수 없습니다. 최신 진행 상황은 주문 상태 페이지에서 배송 추적을 확인해 주세요.",
+        "missing_fields": []
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2566,
+      "output_tokens": 50,
+      "total_tokens": 2616,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 124
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "input_tokens": 2932,
+      "output_tokens": 85,
+      "total_tokens": 3017,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 490
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "input_tokens": 4364,
+      "output_tokens": 394,
+      "total_tokens": 4758,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 1922
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.01811275",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.02195275",
+    "completed_metered_calls": 20,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}

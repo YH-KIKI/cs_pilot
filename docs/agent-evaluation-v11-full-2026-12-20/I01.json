@@ -1,0 +1,135 @@
+{
+  "case_id": "I01",
+  "execution": {
+    "model": "real_openai",
+    "tools": "integration",
+    "mock_error": null,
+    "lookup": "real_sqlite",
+    "search": "real_chroma"
+  },
+  "question": "제 주문을 지금 취소할 수 있는지 확인해 주세요.",
+  "expected_statuses": [
+    "needs_information"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 0,
+      "search_policy": 0
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "주문번호 요청"
+      ],
+      "must_not_include": [
+        "임의 주문번호 조회"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "a7f11069-a9c6-4301-b740-c6d473f6a6c2",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "needs_information",
+    "order_result": {
+      "kind": "not_requested"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "주문별 확인을 위해 주문번호를 알려주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [
+      {
+        "field": "order_id",
+        "item_id": null,
+        "question": "주문별 확인을 위해 주문번호를 알려주세요."
+      }
+    ],
+    "tool_events": []
+  },
+  "decisions": [
+    {
+      "action": "finish",
+      "requires_order": true,
+      "topic": "cancellation",
+      "query": null,
+      "status": "needs_information",
+      "date_facts": [],
+      "proposal": {
+        "action": "finish",
+        "requires_order": true,
+        "topic": "cancellation",
+        "query": null,
+        "status": "needs_information",
+        "applied_policies": [],
+        "recommendation": {
+          "text": "취소 가능 여부는 해당 주문의 품목별 상태와 결제·주문 구성을 확인해야 판단할 수 있습니다. 주문번호를 알려 주세요.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [
+          {
+            "field": "order_id",
+            "item_id": null,
+            "question": "취소 가능 여부를 확인할 주문번호를 알려 주시겠어요?"
+          }
+        ]
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2569,
+      "output_tokens": 120,
+      "total_tokens": 2689,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 127
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.03492200",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.03876200",
+    "completed_metered_calls": 39,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}

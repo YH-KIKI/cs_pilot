@@ -1,0 +1,36 @@
+{
+  "started_at": "2026-12-19T17:44:42.882976+00:00",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "suite_version": "day1-v1",
+  "suite_sha256": "1b63e04610fd0689211c82692ca1280c49e24139c112419144ecee271ff20013",
+  "model": "gpt-6-luna",
+  "prompt_version": "cs-agent-v11",
+  "hashes": {
+    "app\\agent\\__init__.py": "e6f97b7c923a796ce049806c8d5133e2bdc8d916a22e58ed229e8b9a3e4c3908",
+    "app\\agent\\cancellation.py": "ae4d6456c1bb484ccbacf9b00086a92e3b821dc77b78034626c7c41f920784ae",
+    "app\\agent\\conditions.py": "b29f286b2f4d0a98597d3ba78ac5ac507757bd7da8d4b1f45043f7cd3208e15c",
+    "app\\agent\\evaluation.py": "67ea8bdc78f9dc69a7dff750da9cb04e0bfe1bdfcc9d3bb9d5d988c3abba9842",
+    "app\\agent\\evidence.py": "a58f271cf085fbd8daf6abbff0c09f7de5b477fbd7b4cf1ca183ade65391344a",
+    "app\\agent\\graph.py": "7926248e876fa788192510d19c08e0a488fe2a718ee36c9280293126f6340405",
+    "app\\agent\\model.py": "553e7f2153bacff524b090cc55c30415e896faa59bf30e04c7c89377f321aff9",
+    "app\\agent\\models.py": "025e58babb7531863974697d4254073618a683ae3d1441cec680e46dc70ebac9",
+    "app\\agent\\service.py": "cfdb733359e11aca00ee7da1c837e70e94366e1aeefd42be6606d6cf50ebb753",
+    "app\\agent\\policy_conditions.json": "675d74ec2c914b37d7e4390643ea2c28bc46361c6dfc8046880076edf4e0e635",
+    "scripts\\evaluate_agent.py": "26fb7ce442906ab32f3b479427d7b11584649709ff8b6bca0fbd3bd553802089",
+    "scripts\\evaluate_agent_budgeted.py": "40d179d67a6d3433a4b4206e707bfc09034d5be1d2282091e1649fc35924ad59"
+  },
+  "status": "running",
+  "cases": [],
+  "budget": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.00384",
+    "completed_metered_calls": 0,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  },
+  "note": "Token-cost guard is not provider billing enforcement or semantic accuracy",
+  "max_real_model_calls": 92
+}

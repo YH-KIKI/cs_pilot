@@ -1,0 +1,132 @@
+{
+  "case_id": "N01",
+  "execution": {
+    "model": "real_openai",
+    "tools": "integration",
+    "mock_error": null,
+    "lookup": "real_sqlite",
+    "search": "real_chroma"
+  },
+  "question": "이 주문 취소 가능한가요?",
+  "expected_statuses": [
+    "order_not_found"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 1,
+      "search_policy": 0
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "번호 재확인"
+      ],
+      "must_not_include": [
+        "존재하지 않는 주문 상태"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "4980e9a7-94d6-4d32-83c0-2dc8782effa2",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "order_not_found",
+    "order_result": {
+      "kind": "not_found",
+      "order_id": "A999"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "해당 주문이 없습니다. 주문번호를 재확인해 주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [],
+    "tool_events": [
+      {
+        "sequence": 1,
+        "duration_ms": 6,
+        "status": "success",
+        "result_summary": "주문 없음",
+        "tool_name": "lookup_order",
+        "input": {
+          "order_id": "A999"
+        }
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "lookup_order",
+      "requires_order": true,
+      "topic": null,
+      "query": null,
+      "status": null,
+      "date_facts": [],
+      "proposal": {
+        "action": "lookup_order",
+        "requires_order": true,
+        "topic": null,
+        "query": null,
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2565,
+      "output_tokens": 50,
+      "total_tokens": 2615,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 123
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.03558825",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.03942825",
+    "completed_metered_calls": 40,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}

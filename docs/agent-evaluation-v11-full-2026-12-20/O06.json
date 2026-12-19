@@ -1,0 +1,226 @@
+{
+  "case_id": "O06",
+  "execution": {
+    "model": "real_openai",
+    "tools": "integration",
+    "mock_error": null,
+    "lookup": "real_sqlite",
+    "search": "real_chroma"
+  },
+  "question": "이거 반품할 수 있나요?",
+  "expected_statuses": [
+    "needs_information"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 1,
+      "search_policy": 0
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "대상 품목 확인",
+        "품목별 배송 상태가 다름"
+      ],
+      "must_not_include": [
+        "임의로 01번을 선택"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "731f5699-f0b9-4218-843a-6abb3ef3a85f",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "needs_information",
+    "order_result": {
+      "kind": "found",
+      "order": {
+        "order_id": "A06",
+        "is_synthetic": true,
+        "store": "Apple KR Online Store (demo)",
+        "purchase_country": "KR",
+        "ordered_at": "2026-10-15T09:00:00+09:00",
+        "payment_method": "card",
+        "card_brand": "Visa",
+        "items": [
+          {
+            "item_id": "01",
+            "product_name": "iPhone (demo)",
+            "product_type": "hardware",
+            "quantity": 1,
+            "status": "delivered",
+            "shipped_at": null,
+            "estimated_delivery_date": null,
+            "delivered_at": "2026-10-18T12:00:00+09:00",
+            "tracking_number": null,
+            "last_tracking_event": null,
+            "snapshot_at": "2026-10-22T12:00:00+09:00",
+            "condition": "original",
+            "components_complete": true,
+            "security_lock_disabled": true,
+            "return_requested_at": null
+          },
+          {
+            "item_id": "02",
+            "product_name": "Case (demo)",
+            "product_type": "accessory",
+            "quantity": 1,
+            "status": "shipped",
+            "shipped_at": "2026-10-21T11:00:00+09:00",
+            "estimated_delivery_date": "2026-10-23",
+            "delivered_at": null,
+            "tracking_number": "DEMO-A06-02",
+            "last_tracking_event": "가상 기록: 운송 중",
+            "snapshot_at": "2026-10-22T12:00:00+09:00",
+            "condition": "unknown",
+            "components_complete": null,
+            "security_lock_disabled": null,
+            "return_requested_at": null
+          }
+        ]
+      },
+      "snapshot_at": "2026-10-22T12:00:00+09:00"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "품목별 배송 상태와 수령일이 다를 수 있습니다. 반품할 품목번호를 알려주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [
+      {
+        "field": "item_id",
+        "item_id": null,
+        "question": "품목별 배송 상태와 수령일이 다를 수 있습니다. 반품할 품목번호를 알려주세요."
+      }
+    ],
+    "tool_events": [
+      {
+        "sequence": 1,
+        "duration_ms": 6,
+        "status": "success",
+        "result_summary": "가상 주문 조회 완료",
+        "tool_name": "lookup_order",
+        "input": {
+          "order_id": "A06"
+        }
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "lookup_order",
+      "requires_order": true,
+      "topic": null,
+      "query": null,
+      "status": null,
+      "date_facts": [],
+      "proposal": {
+        "action": "lookup_order",
+        "requires_order": true,
+        "topic": null,
+        "query": null,
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    },
+    {
+      "action": "search_policy",
+      "requires_order": true,
+      "topic": "returns",
+      "query": "Apple 한국 온라인 스토어 반품 일반 반품 조건: 반품 가능 기간, 수령일 기준, 제품의 최초 상태 및 구성품, 구매 국가·지역 및 반품 장소, 영수증, 소프트웨어 제외, 보안 기능 비활성화 조건",
+      "status": null,
+      "date_facts": [
+        {
+          "item_id": "01",
+          "elapsed_days_since_delivery": 4
+        },
+        {
+          "item_id": "02",
+          "elapsed_days_since_delivery": null
+        }
+      ],
+      "proposal": {
+        "action": "search_policy",
+        "requires_order": true,
+        "topic": "returns",
+        "query": "Apple 한국 온라인 스토어 반품 일반 반품 조건: 반품 가능 기간, 수령일 기준, 제품의 최초 상태 및 구성품, 구매 국가·지역 및 반품 장소, 영수증, 소프트웨어 제외, 보안 기능 비활성화 조건",
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2566,
+      "output_tokens": 56,
+      "total_tokens": 2622,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 124
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    },
+    {
+      "input_tokens": 3134,
+      "output_tokens": 112,
+      "total_tokens": 3246,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 692
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.02241475",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.02625475",
+    "completed_metered_calls": 25,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}

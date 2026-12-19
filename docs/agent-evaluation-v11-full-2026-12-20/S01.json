@@ -1,0 +1,132 @@
+{
+  "case_id": "S01",
+  "execution": {
+    "model": "real_openai",
+    "tools": "mocked_tools",
+    "mock_error": "lookup_order",
+    "lookup": "mocked_error",
+    "search": "mocked"
+  },
+  "question": "취소 가능 여부를 확인해 주세요.",
+  "expected_statuses": [
+    "system_error"
+  ],
+  "evaluation": {
+    "checks": {
+      "status": true,
+      "lookup_count": true,
+      "search_count": true,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": true,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": true,
+    "failed_checks": [],
+    "actual_tool_counts": {
+      "lookup_order": 1,
+      "search_policy": 0
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "source-projection-v2",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "DB 오류 표시"
+      ],
+      "must_not_include": [
+        "주문 없음으로 처리"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "b214241a-33e9-46fe-b1b1-9e662a7d9253",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "system_error",
+    "order_result": {
+      "kind": "error",
+      "message": "평가에 주입한 DB 오류"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "주문 DB 조회 오류입니다. 다시 확인해 주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [],
+    "tool_events": [
+      {
+        "sequence": 1,
+        "duration_ms": 0,
+        "status": "error",
+        "result_summary": "주문 조회 오류",
+        "tool_name": "lookup_order",
+        "input": {
+          "order_id": "A01"
+        }
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "lookup_order",
+      "requires_order": true,
+      "topic": null,
+      "query": null,
+      "status": null,
+      "date_facts": [],
+      "proposal": {
+        "action": "lookup_order",
+        "requires_order": true,
+        "topic": null,
+        "query": null,
+        "status": null,
+        "applied_policies": [],
+        "recommendation": null,
+        "draft_reply": null,
+        "missing_fields": []
+      }
+    }
+  ],
+  "model_usage": [
+    {
+      "input_tokens": 2566,
+      "output_tokens": 56,
+      "total_tokens": 2622,
+      "input_token_details": {
+        "audio": 0,
+        "cache_read": 2439,
+        "cache_creation": 124
+      },
+      "output_token_details": {
+        "audio": 0,
+        "reasoning": 0
+      }
+    }
+  ],
+  "model_error": null,
+  "response_error": null,
+  "response_normalizations": [],
+  "budget_after_case": {
+    "limit_usd": "0.07",
+    "model_upper_usd": "0.04576175",
+    "embedding_upper_reserve_usd": "0.00384",
+    "total_upper_usd": "0.04960175",
+    "completed_metered_calls": 51,
+    "stop_reason": null,
+    "basis": "all model input at $0.25/M, output at $0.50/M; no cache discount",
+    "billing_confirmed": false
+  }
+}
