@@ -1,0 +1,128 @@
+{
+  "execution": "approved real gpt-6-luna / cs-agent-v11 P01 x3",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "runs": [
+    {
+      "run": 1,
+      "initial_answer_integrity_audit": "review_required",
+      "initial_draft_manual_review": "standard free, product/address-dependent options/time, checkout confirmation present; not an automated semantic score",
+      "initial_all_orders_scope_note": "runs 1 and 2 customer drafts omit the explicit all-orders phrase, but applied-policy text explicitly includes all online orders; final server output includes the full scope",
+      "final_status": "answered",
+      "final_integrity_audit": "preserved",
+      "manual_source_comparison": {
+        "reviewer": "assistant direct comparison with frozen policy",
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citations_consistent": true
+      },
+      "condition_reconsiderations": 0,
+      "model_decisions": 2,
+      "search_tool_calls": 1,
+      "projection": "server_owned_reviewed_policy",
+      "token_totals": {
+        "input_tokens": 6563,
+        "output_tokens": 261,
+        "total_tokens": 6824
+      }
+    },
+    {
+      "run": 2,
+      "initial_answer_integrity_audit": "review_required",
+      "initial_draft_manual_review": "standard free, product/address-dependent options/time, checkout confirmation present; not an automated semantic score",
+      "initial_all_orders_scope_note": "runs 1 and 2 customer drafts omit the explicit all-orders phrase, but applied-policy text explicitly includes all online orders; final server output includes the full scope",
+      "final_status": "answered",
+      "final_integrity_audit": "preserved",
+      "manual_source_comparison": {
+        "reviewer": "assistant direct comparison with frozen policy",
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citations_consistent": true
+      },
+      "condition_reconsiderations": 0,
+      "model_decisions": 2,
+      "search_tool_calls": 1,
+      "projection": "server_owned_reviewed_policy",
+      "token_totals": {
+        "input_tokens": 6569,
+        "output_tokens": 282,
+        "total_tokens": 6851
+      }
+    },
+    {
+      "run": 3,
+      "initial_answer_integrity_audit": "review_required",
+      "initial_draft_manual_review": "standard free, product/address-dependent options/time, checkout confirmation present; not an automated semantic score",
+      "initial_all_orders_scope_note": "runs 1 and 2 customer drafts omit the explicit all-orders phrase, but applied-policy text explicitly includes all online orders; final server output includes the full scope",
+      "final_status": "answered",
+      "final_integrity_audit": "preserved",
+      "manual_source_comparison": {
+        "reviewer": "assistant direct comparison with frozen policy",
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citations_consistent": true
+      },
+      "condition_reconsiderations": 0,
+      "model_decisions": 2,
+      "search_tool_calls": 1,
+      "projection": "server_owned_reviewed_policy",
+      "token_totals": {
+        "input_tokens": 6561,
+        "output_tokens": 269,
+        "total_tokens": 6830
+      }
+    }
+  ],
+  "actual_completed_model_calls": 6,
+  "search_tool_calls": 3,
+  "order_lookup_calls": 0,
+  "server_projection_runs": 3,
+  "actual_reconsiderations": 0,
+  "token_totals": {
+    "input_tokens": 19693,
+    "output_tokens": 812,
+    "total_tokens": 20505
+  },
+  "cache_read_tokens": 12451,
+  "cache_creation_tokens": 7224,
+  "other_input_tokens": 18,
+  "cost_estimate_usd": {
+    "model_30m_cache_write_assumption": 0.00143531,
+    "model_12h_cache_write_assumption": 0.00233831,
+    "actual_billed_cost": "not_collected",
+    "embedding_tokens_and_cost": "not_collected; cache may avoid a provider call",
+    "rates_source": "https://developers.openai.com/api/docs/pricing",
+    "rates_checked_date": "2026-12-20"
+  },
+  "comparison_with_previous_v10_batch": {
+    "old_real_model_calls": 9,
+    "new_real_model_calls": 6,
+    "old_reconsiderations": 3,
+    "new_reconsiderations": 0,
+    "old_token_totals": {
+      "input_tokens": 31793,
+      "output_tokens": 1402,
+      "total_tokens": 33195
+    },
+    "new_token_totals": {
+      "input_tokens": 19693,
+      "output_tokens": 812,
+      "total_tokens": 20505
+    },
+    "scope_warning": "different real stochastic batches and generated queries; not a controlled same-output cost experiment"
+  },
+  "limitations": [
+    "final policy prose is server constructed; this does not validate model semantic correction",
+    "all three initial drafts already included the key conditions; actual omission recovery was not observed",
+    "surrounding contradiction prevention tested offline, not injected into live model calls",
+    "no F01/O03 or full 24-case real regression in this approval"
+  ],
+  "raw_sha256": {
+    "plan.json": "a7be404628584c2bbc11c27c2b00263081b4fa5be73c3652a2cc9d82e06d9772",
+    "run-1.json": "2dfabb0724b28bcb0e2cc25e59ea95998633306576086fa71273497d435cb648",
+    "run-2.json": "ce85ee3e1ae4f7f9745758c473e86521786a09363df05e4aabd5d6226d891a64",
+    "run-3.json": "5a5ebb8b7d2048b226391fa8363a087a8e8748bffc31695291b0e74236acf4cb"
+  }
+}
