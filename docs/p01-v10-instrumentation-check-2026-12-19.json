@@ -1,0 +1,14 @@
+{
+  "execution": "offline instrumentation check only",
+  "paid_calls": 0,
+  "checks": {
+    "mock_feedback_trace": true,
+    "mock_first_answer_review": true,
+    "mock_final_review": true,
+    "manual_review_stays_pending": true,
+    "missing_approval_flag_denied_before_engine": true,
+    "no_live_output_directory_created": true
+  },
+  "mock_decisions": 3,
+  "note": "Mock provider usage is empty; no real model result is recorded"
+}

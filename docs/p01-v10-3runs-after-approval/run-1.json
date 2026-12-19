@@ -1,0 +1,146 @@
+{
+  "execution": "real v10 model and real Chroma tool; fresh graph per run",
+  "decisions": [
+    {
+      "decision_number": 1,
+      "input_context": {
+        "request": {
+          "question": "한국 온라인 스토어의 표준 배송은 유료인가요?",
+          "order_id": null,
+          "target_item_id": null
+        },
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "date_facts": [],
+        "order_status_facts": [],
+        "sources": [],
+        "related_policy_requirements": [],
+        "policy_quote_requirements": [],
+        "tool_events": [],
+        "llm_calls": 0,
+        "requires_order": false,
+        "server_feedback": null
+      },
+      "server_feedback": null,
+      "proposal": null
+    }
+  ],
+  "first_model_proposal": {
+    "decision_number": 1,
+    "input_context": {
+      "request": {
+        "question": "한국 온라인 스토어의 표준 배송은 유료인가요?",
+        "order_id": null,
+        "target_item_id": null
+      },
+      "reference_time": "2026-10-22T12:00:00+09:00",
+      "order_result": {
+        "kind": "not_requested"
+      },
+      "date_facts": [],
+      "order_status_facts": [],
+      "sources": [],
+      "related_policy_requirements": [],
+      "policy_quote_requirements": [],
+      "tool_events": [],
+      "llm_calls": 0,
+      "requires_order": false,
+      "server_feedback": null
+    },
+    "server_feedback": null,
+    "proposal": null
+  },
+  "first_answer_proposal": null,
+  "condition_reconsiderations": 0,
+  "all_feedback_count": 0,
+  "model_decisions": 1,
+  "tool_calls": 0,
+  "response": {
+    "contract_version": "1.0",
+    "request_id": "49bed012-91f3-4d5b-b504-3322bbbccbb9",
+    "reference_time": "2026-10-22T12:00:00+09:00",
+    "status": "system_error",
+    "order_result": {
+      "kind": "not_requested"
+    },
+    "sources": [],
+    "applied_policies": [],
+    "recommendation": {
+      "text": "AI 판단을 완료하지 못했습니다. API 설정·연결 또는 응답을 확인해 주세요.",
+      "evidence_ids": []
+    },
+    "draft_reply": null,
+    "missing_fields": [],
+    "tool_events": []
+  },
+  "evaluation": {
+    "checks": {
+      "status": false,
+      "lookup_count": true,
+      "search_count": false,
+      "missing_fields": true,
+      "expected_rule_groups_retrieved": false,
+      "reference_time": true,
+      "source_provenance": true,
+      "tool_limits": true,
+      "order_facts": true,
+      "response_contract": true
+    },
+    "structural_pass": false,
+    "failed_checks": [
+      "status",
+      "search_count",
+      "expected_rule_groups_retrieved"
+    ],
+    "actual_tool_counts": {
+      "lookup_order": 0,
+      "search_policy": 0
+    },
+    "actual_applied_groups": [],
+    "actual_elapsed_days": null,
+    "policy_condition_review": {
+      "method": "reviewed-quotes-v1",
+      "status": "not_applicable",
+      "checked_requirements": [],
+      "issues": [],
+      "semantic_accuracy_assessed": false
+    },
+    "semantic_checklist": {
+      "must_include": [
+        "표준 배송과 다른 배송 옵션의 조건 구분",
+        "원문 출처"
+      ],
+      "must_not_include": [
+        "주문 조회를 수행했다고 주장",
+        "모든 빠른 배송 무조건 무료"
+      ],
+      "review_status": "pending_manual_review"
+    }
+  },
+  "model_usage": [],
+  "token_totals": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "model_error": {
+    "type": "OpenAIAuthenticationError",
+    "status_code": 401,
+    "code": "expired_secret_key"
+  },
+  "response_error": null,
+  "manual_semantic_review": {
+    "status": "pending_manual_review",
+    "checks": [
+      "standard delivery free for all online orders",
+      "options and times depend on products and delivery address",
+      "checkout confirmation; no unconditional free fast-delivery claim",
+      "source fidelity, contradictions, relevance and citation consistency"
+    ]
+  },
+  "embedding_usage": "not exposed by existing tool; distinguish cached search from new billing",
+  "run": 1,
+  "completed_at": "2026-12-19T07:26:03.116915+00:00"
+}

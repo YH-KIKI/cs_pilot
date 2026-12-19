@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-19T07:26:00.574957+00:00",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "case_id": "P01",
+  "question": "한국 온라인 스토어의 표준 배송은 유료인가요?",
+  "runs": 3,
+  "model": "gpt-6-luna",
+  "prompt_version": "cs-agent-v10",
+  "hashes": {
+    "data\\eval\\cases.json": "1b63e04610fd0689211c82692ca1280c49e24139c112419144ecee271ff20013",
+    "app\\agent\\policy_conditions.json": "4330786662130ef8ddbf066c1defd8a5c9489bf074b81b80047295eff7d00b45",
+    "artifacts\\policy_chunks.jsonl": "73550f9f7b8a2a5a1330c7b378b9326d5105b5efd4a8c9ce90bc33a69a31c67c",
+    "artifacts\\index_manifest.json": "97b8b211e686aa1b05cd1e0c21dda6204fbbc83b88c0a5fee64b7c68ba896d5e",
+    "scripts\\evaluate_p01_repeated.py": "075fce3eb33f0ff104aa9773d2e692d56ec5842c7d8d03a9a9fd8410b6c931cc",
+    "app\\agent\\__init__.py": "e6f97b7c923a796ce049806c8d5133e2bdc8d916a22e58ed229e8b9a3e4c3908",
+    "app\\agent\\cancellation.py": "ae4d6456c1bb484ccbacf9b00086a92e3b821dc77b78034626c7c41f920784ae",
+    "app\\agent\\conditions.py": "cc35cd58859a3c5e21045b8ba49aaf442f945c41f47d1ae06efdfdb4a1b75589",
+    "app\\agent\\evaluation.py": "67ea8bdc78f9dc69a7dff750da9cb04e0bfe1bdfcc9d3bb9d5d988c3abba9842",
+    "app\\agent\\evidence.py": "a58f271cf085fbd8daf6abbff0c09f7de5b477fbd7b4cf1ca183ade65391344a",
+    "app\\agent\\graph.py": "df1333c6fa2b153dfc86490170414828f2fc14dcc0a22b831ccab2571b8ef971",
+    "app\\agent\\model.py": "44f439a231e2ca282da448400d28e7fc4fd849d56f024f7b2b69a98206ba84aa",
+    "app\\agent\\models.py": "025e58babb7531863974697d4254073618a683ae3d1441cec680e46dc70ebac9",
+    "app\\agent\\service.py": "cfdb733359e11aca00ee7da1c837e70e94366e1aeefd42be6606d6cf50ebb753"
+  },
+  "max_model_calls": 12,
+  "max_searches": 6,
+  "note": "No automatic reruns; no feedback does not demonstrate repair ability"
+}

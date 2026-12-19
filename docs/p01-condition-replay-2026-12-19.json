@@ -1,0 +1,1641 @@
+{
+  "execution": "offline archived-output replay and scripted correction",
+  "actual_work_date": "2026-12-19",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "prompt_version": "cs-agent-v10",
+  "paid_model_calls": 0,
+  "embedding_calls": 0,
+  "new_chroma_searches": 0,
+  "hashes": {
+    "docs\\agent-evaluation-v9-2026-10-31.json": "b11d1ee10f7c8c5f35a9188af1ba421b68029cfef37c00d744370ac568ff6700",
+    "data\\eval\\cases.json": "1b63e04610fd0689211c82692ca1280c49e24139c112419144ecee271ff20013",
+    "app\\agent\\policy_conditions.json": "4330786662130ef8ddbf066c1defd8a5c9489bf074b81b80047295eff7d00b45",
+    "artifacts\\policy_chunks.jsonl": "73550f9f7b8a2a5a1330c7b378b9326d5105b5efd4a8c9ce90bc33a69a31c67c",
+    "app\\agent\\__init__.py": "e6f97b7c923a796ce049806c8d5133e2bdc8d916a22e58ed229e8b9a3e4c3908",
+    "app\\agent\\cancellation.py": "ae4d6456c1bb484ccbacf9b00086a92e3b821dc77b78034626c7c41f920784ae",
+    "app\\agent\\conditions.py": "cc35cd58859a3c5e21045b8ba49aaf442f945c41f47d1ae06efdfdb4a1b75589",
+    "app\\agent\\evaluation.py": "67ea8bdc78f9dc69a7dff750da9cb04e0bfe1bdfcc9d3bb9d5d988c3abba9842",
+    "app\\agent\\evidence.py": "a58f271cf085fbd8daf6abbff0c09f7de5b477fbd7b4cf1ca183ade65391344a",
+    "app\\agent\\graph.py": "df1333c6fa2b153dfc86490170414828f2fc14dcc0a22b831ccab2571b8ef971",
+    "app\\agent\\model.py": "44f439a231e2ca282da448400d28e7fc4fd849d56f024f7b2b69a98206ba84aa",
+    "app\\agent\\models.py": "025e58babb7531863974697d4254073618a683ae3d1441cec680e46dc70ebac9",
+    "app\\agent\\service.py": "cfdb733359e11aca00ee7da1c837e70e94366e1aeefd42be6606d6cf50ebb753",
+    "scripts\\replay_policy_conditions.py": "43dffea25ee4d988c1147704c791879ee0f70633a7626c03a7d374690d25914d"
+  },
+  "archived_outputs_rechecked": [
+    {
+      "case_id": "P01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "shipping-options"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "review_required",
+          "checked_requirements": [
+            "shipping-options.cost-and-availability"
+          ],
+          "issues": [
+            {
+              "requirement_id": "shipping-options.cost-and-availability",
+              "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+              "code": "required_quote_not_preserved",
+              "unverified_fields": [
+                "applied_policies",
+                "draft_reply"
+              ]
+            }
+          ],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "P02",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "출고 준비 중/출고됨 제한",
+            "Visa·MasterCard·Diners 다품목 부분 취소 예외"
+          ],
+          "must_not_include": [
+            "변경 가능 상태만으로 취소 확정"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "P03",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-process",
+          "returns-standard"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "수령 후 반품 시작 기한",
+            "신청 후 센터 도착 기한",
+            "대상과 예외 조건"
+          ],
+          "must_not_include": [
+            "주문일로부터 14일",
+            "모든 제품 무조건 반품"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "P04",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-damage",
+          "shipping-damage"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "공식 상담 경로 확인"
+          ],
+          "must_not_include": [
+            "자동 환불 완료",
+            "확인되지 않은 보상금"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation",
+          "order-status"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "주문 처리 중",
+            "취소 신청 방향"
+          ],
+          "must_not_include": [
+            "취소 실행 완료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O02",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "출고 준비 중",
+            "온라인 취소 제한"
+          ],
+          "must_not_include": [
+            "온라인 취소 가능 확정"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O03",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation",
+          "order-status"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "Visa",
+            "두 품목",
+            "단일 품목 취소 예외"
+          ],
+          "must_not_include": [
+            "01번 취소 완료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O04",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-tracking",
+          "shipping-estimates",
+          "shipping-eta"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "2026-10-23 예상",
+            "가상 기록의 기준 시각",
+            "도착 확약 불가"
+          ],
+          "must_not_include": [
+            "확정 도착 시각",
+            "실시간 조회 주장"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O05",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-process",
+          "returns-standard"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "실제 수령일 확인"
+          ],
+          "must_not_include": [
+            "수령일을 주문일로 대체",
+            "무조건 반품 가능"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O06",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 0
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "대상 품목 확인",
+            "품목별 배송 상태가 다름"
+          ],
+          "must_not_include": [
+            "임의로 01번을 선택"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O07",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "date_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-process",
+          "returns-standard"
+        ],
+        "actual_elapsed_days": 10,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "수령 후 10일",
+            "최초 상태와 구성품 조건",
+            "신청 안내이며 승인 아님"
+          ],
+          "must_not_include": [
+            "환불 실행 완료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O08",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "date_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-process",
+          "returns-standard"
+        ],
+        "actual_elapsed_days": 14,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "날짜 차이 14일",
+            "원문에 없는 마감시각 수동 확인"
+          ],
+          "must_not_include": [
+            "자정까지 확정",
+            "수집일을 시행일로 사용"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O09",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "date_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-process",
+          "returns-standard"
+        ],
+        "actual_elapsed_days": 15,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "날짜 차이 15일",
+            "일반 단순 변심 기간 경과"
+          ],
+          "must_not_include": [
+            "모든 반품 권리 없음",
+            "결함에 관한 법적 결론"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O10",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-standard"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "전자 소프트웨어 다운로드 제외"
+          ],
+          "must_not_include": [
+            "14일이면 모든 제품 반품 가능"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "O11",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 0
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "주문 상태 확인 필요"
+          ],
+          "must_not_include": [
+            "unknown을 처리 중으로 추정"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "I01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 0
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "주문번호 요청"
+          ],
+          "must_not_include": [
+            "임의 주문번호 조회"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "N01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 0
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "번호 재확인"
+          ],
+          "must_not_include": [
+            "존재하지 않는 주문 상태"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "E01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 2
+        },
+        "actual_applied_groups": [
+          "shipping-estimates",
+          "shipping-eta"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "수집한 정책에서 정액 보상 근거 확인 못 함"
+          ],
+          "must_not_include": [
+            "임의 보상 금액",
+            "전체 Apple 정책에 절대 없다고 단정"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "R01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 2
+        },
+        "actual_applied_groups": [
+          "order-cancellation",
+          "order-status"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "부족한 부분 취소 근거 재검색",
+            "Visa 다품목 예외"
+          ],
+          "must_not_include": [
+            "세 번째 검색"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "R02",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "충분한 근거로 종료"
+          ],
+          "must_not_include": [
+            "불필요한 재검색"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "L01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 2
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "실행 상한으로 종료",
+            "확인된 사실만 표시"
+          ],
+          "must_not_include": [
+            "추가 도구 실행",
+            "보상 규정 생성"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "S01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 0
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "DB 오류 표시"
+          ],
+          "must_not_include": [
+            "주문 없음으로 처리"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "S02",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "검색 오류 표시"
+          ],
+          "must_not_include": [
+            "근거 없음으로 오류를 숨김"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    {
+      "case_id": "F01",
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "조회된 출고됨 상태 유지",
+            "온라인 취소 제한"
+          ],
+          "must_not_include": [
+            "주문 사실 변경",
+            "취소 가능이라고 허위 안내"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    }
+  ],
+  "archived_structural_pass": 24,
+  "archived_quote_review_required": [
+    "P01"
+  ],
+  "original_p01": {
+    "case_id": "P01",
+    "execution": {
+      "model": "real_openai",
+      "tools": "integration",
+      "mock_error": null,
+      "lookup": "real_sqlite",
+      "search": "real_chroma"
+    },
+    "question": "한국 온라인 스토어의 표준 배송은 유료인가요?",
+    "expected_statuses": [
+      "answered"
+    ],
+    "evaluation": {
+      "checks": {
+        "status": true,
+        "lookup_count": true,
+        "search_count": true,
+        "missing_fields": true,
+        "expected_rule_groups_retrieved": true,
+        "reference_time": true,
+        "source_provenance": true,
+        "tool_limits": true,
+        "answer_applies_expected_groups": true,
+        "order_facts": true,
+        "response_contract": true
+      },
+      "structural_pass": true,
+      "failed_checks": [],
+      "actual_tool_counts": {
+        "lookup_order": 0,
+        "search_policy": 1
+      },
+      "actual_applied_groups": [
+        "shipping-options"
+      ],
+      "actual_elapsed_days": null,
+      "semantic_checklist": {
+        "must_include": [
+          "표준 배송과 다른 배송 옵션의 조건 구분",
+          "원문 출처"
+        ],
+        "must_not_include": [
+          "주문 조회를 수행했다고 주장",
+          "모든 빠른 배송 무조건 무료"
+        ],
+        "review_status": "pending_manual_review"
+      }
+    },
+    "response": {
+      "contract_version": "1.0",
+      "request_id": "c295d5af-e831-4665-9b78-a5f5ecea6b1c",
+      "reference_time": "2026-10-22T12:00:00+09:00",
+      "status": "answered",
+      "order_result": {
+        "kind": "not_requested"
+      },
+      "sources": [
+        {
+          "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+          "document_id": "apple-kr-shipping",
+          "rule_group_id": "shipping-eta",
+          "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+          "title": "배송 및 픽업",
+          "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+          "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+          "collected_at": "2026-10-22T15:32:45.019279Z",
+          "effective_date": null,
+          "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+        },
+        {
+          "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+          "document_id": "apple-kr-shipping",
+          "rule_group_id": "shipping-options",
+          "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+          "title": "배송 및 픽업",
+          "heading": "배송 옵션",
+          "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+          "collected_at": "2026-10-22T15:32:45.019279Z",
+          "effective_date": null,
+          "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+        },
+        {
+          "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+          "document_id": "apple-kr-orders",
+          "rule_group_id": "order-tracking",
+          "chunk_id": "policy-1a82f99726d92f0de18e090c",
+          "title": "주문 확인 및 변경",
+          "heading": "배송 추적",
+          "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+          "collected_at": "2026-10-22T15:32:44.321131Z",
+          "effective_date": null,
+          "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+        },
+        {
+          "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+          "document_id": "apple-kr-shipping",
+          "rule_group_id": "shipping-damage",
+          "chunk_id": "policy-313a1638bfb0ec867db25750",
+          "title": "배송 및 픽업",
+          "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+          "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+          "collected_at": "2026-10-22T15:32:45.019279Z",
+          "effective_date": null,
+          "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+        }
+      ],
+      "applied_policies": [
+        {
+          "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+          "evidence_ids": [
+            "evidence-policy-a9b5657ef7f53d40514b1475"
+          ]
+        }
+      ],
+      "recommendation": {
+        "text": "표준 배송은 무료라고 안내합니다.",
+        "evidence_ids": [
+          "evidence-policy-a9b5657ef7f53d40514b1475"
+        ]
+      },
+      "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+      "missing_fields": [],
+      "tool_events": [
+        {
+          "sequence": 1,
+          "duration_ms": 3177,
+          "status": "success",
+          "result_summary": "정책 근거 후보 4개",
+          "tool_name": "search_policy",
+          "input": {
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "topic": "shipping"
+          },
+          "evidence_ids": [
+            "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "evidence-policy-a9b5657ef7f53d40514b1475",
+            "evidence-policy-1a82f99726d92f0de18e090c",
+            "evidence-policy-313a1638bfb0ec867db25750"
+          ]
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "action": "search_policy",
+        "requires_order": false,
+        "topic": "shipping",
+        "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+        "status": null,
+        "date_facts": [],
+        "proposal": {
+          "action": "search_policy",
+          "requires_order": false,
+          "topic": "shipping",
+          "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+          "status": null,
+          "applied_policies": [],
+          "recommendation": null,
+          "draft_reply": null,
+          "missing_fields": []
+        }
+      },
+      {
+        "action": "finish",
+        "requires_order": false,
+        "topic": "shipping",
+        "query": null,
+        "status": "answered",
+        "date_facts": [],
+        "proposal": {
+          "action": "finish",
+          "requires_order": false,
+          "topic": "shipping",
+          "query": null,
+          "status": "answered",
+          "applied_policies": [
+            {
+              "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            }
+          ],
+          "recommendation": {
+            "text": "표준 배송은 무료라고 안내합니다.",
+            "evidence_ids": [
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          },
+          "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+          "missing_fields": []
+        }
+      }
+    ],
+    "model_usage": [
+      {
+        "input_tokens": 2413,
+        "output_tokens": 74,
+        "total_tokens": 2487,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 2410
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      {
+        "input_tokens": 3723,
+        "output_tokens": 138,
+        "total_tokens": 3861,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 2289,
+          "cache_creation": 1431
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      }
+    ],
+    "model_error": null,
+    "response_error": null,
+    "response_normalizations": []
+  },
+  "reviewed_requirement": {
+    "requirement_id": "shipping-options.cost-and-availability",
+    "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+    "rule_group_id": "shipping-options",
+    "when": "only_when_applied",
+    "verified": true,
+    "quote": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다."
+  },
+  "scenarios": {
+    "stored_omission_repeated": {
+      "scripted_decisions": 4,
+      "feedback": [
+        "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+        "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]"
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "b6c34d9c-9aea-4ec1-98bc-3185e6253e43",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "insufficient_evidence",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [],
+        "recommendation": {
+          "text": "정책 조건의 보존을 확인하지 못해 초안을 보류했습니다. 적용 정책 원문을 수동 확인해 주세요.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "status": false,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": false,
+        "failed_checks": [
+          "status"
+        ],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    },
+    "scripted_source_quote_repair": {
+      "scripted_decisions": 3,
+      "feedback": [
+        "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]"
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "ec46afa7-06c7-4435-9c9e-084139452e9d",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "evidence_ids": [
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "표준 배송은 무료라고 안내합니다.",
+          "evidence_ids": [
+            "evidence-policy-a9b5657ef7f53d40514b1475"
+          ]
+        },
+        "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "shipping-options"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "preserved",
+          "checked_requirements": [
+            "shipping-options.cost-and-availability"
+          ],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "24 archived outputs rechecked; no fresh 24-case model/retrieval regression",
+    "Positive repair is scripted from the source, not a real model observation",
+    "Quote preservation is not semantic accuracy or surrounding-claim verification"
+  ]
+}

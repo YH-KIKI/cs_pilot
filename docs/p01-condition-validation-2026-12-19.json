@@ -1,0 +1,2493 @@
+{
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "paid_model_calls": 0,
+  "embedding_calls": 0,
+  "new_chroma_searches": 0,
+  "method": "archived outputs and synthetic edge cases; production guard unchanged",
+  "hashes": {
+    "docs\\agent-evaluation-v9-2026-10-31.json": "b11d1ee10f7c8c5f35a9188af1ba421b68029cfef37c00d744370ac568ff6700",
+    "data\\eval\\cases.json": "1b63e04610fd0689211c82692ca1280c49e24139c112419144ecee271ff20013",
+    "docs\\agent-evaluation-v8-2026-10-30.json": "a146348c6ce5d83b0e8755edd752a75b7ff77895c61c613f58293d98a1bd7df8",
+    "app\\agent\\policy_conditions.json": "4330786662130ef8ddbf066c1defd8a5c9489bf074b81b80047295eff7d00b45",
+    "scripts\\verify_policy_condition_outputs.py": "fb85bd1a6eec8349a5555aebb4af16c8aa2739a06c007f1656548f738726ff11",
+    "app\\agent\\__init__.py": "e6f97b7c923a796ce049806c8d5133e2bdc8d916a22e58ed229e8b9a3e4c3908",
+    "app\\agent\\cancellation.py": "ae4d6456c1bb484ccbacf9b00086a92e3b821dc77b78034626c7c41f920784ae",
+    "app\\agent\\conditions.py": "cc35cd58859a3c5e21045b8ba49aaf442f945c41f47d1ae06efdfdb4a1b75589",
+    "app\\agent\\evaluation.py": "67ea8bdc78f9dc69a7dff750da9cb04e0bfe1bdfcc9d3bb9d5d988c3abba9842",
+    "app\\agent\\evidence.py": "a58f271cf085fbd8daf6abbff0c09f7de5b477fbd7b4cf1ca183ade65391344a",
+    "app\\agent\\graph.py": "df1333c6fa2b153dfc86490170414828f2fc14dcc0a22b831ccab2571b8ef971",
+    "app\\agent\\model.py": "44f439a231e2ca282da448400d28e7fc4fd849d56f024f7b2b69a98206ba84aa",
+    "app\\agent\\models.py": "025e58babb7531863974697d4254073618a683ae3d1441cec680e46dc70ebac9",
+    "app\\agent\\service.py": "cfdb733359e11aca00ee7da1c837e70e94366e1aeefd42be6606d6cf50ebb753"
+  },
+  "cases": {
+    "omission_repeated": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 4,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "8e20c5bf-1e64-4a23-8ae1-9f7e7232930a",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "insufficient_evidence",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [],
+        "recommendation": {
+          "text": "정책 조건의 보존을 확인하지 못해 초안을 보류했습니다. 적용 정책 원문을 수동 확인해 주세요.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": false,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": false,
+        "failed_checks": [
+          "status"
+        ],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "complete_quote": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "5b0822e2-fa45-4ebe-b20a-bb854aed75a9",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "evidence_ids": [
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "표준 배송은 무료라고 안내합니다.",
+          "evidence_ids": [
+            "evidence-policy-a9b5657ef7f53d40514b1475"
+          ]
+        },
+        "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "preserved",
+        "checked_requirements": [
+          "shipping-options.cost-and-availability"
+        ],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "shipping-options"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "preserved",
+          "checked_requirements": [
+            "shipping-options.cost-and-availability"
+          ],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "complete_paraphrase_repeated": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 4,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "온라인으로 주문한 모든 제품의 표준 배송료는 무료입니다. 선택할 수 있는 배송 방식과 시간은 주문 제품 및 배송지에 따라 달라지며, 결제 화면에서 확인할 수 있습니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "89f6200e-e6e4-4799-9fca-b73c86ad2c4c",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "insufficient_evidence",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [],
+        "recommendation": {
+          "text": "정책 조건의 보존을 확인하지 못해 초안을 보류했습니다. 적용 정책 원문을 수동 확인해 주세요.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": false,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": false,
+        "failed_checks": [
+          "status"
+        ],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "quote_plus_contradiction": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다. 따라서 모든 빠른 배송은 조건 없이 무료입니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "d982ef1a-5f1e-4f1b-ac6a-b45ce8705381",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "evidence_ids": [
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "표준 배송은 무료라고 안내합니다.",
+          "evidence_ids": [
+            "evidence-policy-a9b5657ef7f53d40514b1475"
+          ]
+        },
+        "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다. 따라서 모든 빠른 배송은 조건 없이 무료입니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "preserved",
+        "checked_requirements": [
+          "shipping-options.cost-and-availability"
+        ],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "shipping-options"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "preserved",
+          "checked_requirements": [
+            "shipping-options.cost-and-availability"
+          ],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "repair_after_feedback": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "한국 Apple 온라인 스토어의 표준 배송은 모든 온라인 주문에 대해 무료입니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'required_quote_not_preserved', 'unverified_fields': ['applied_policies', 'draft_reply']}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "4ca07b16-90db-4675-8f70-d37baa1d5733",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "evidence_ids": [
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "표준 배송은 무료라고 안내합니다.",
+          "evidence_ids": [
+            "evidence-policy-a9b5657ef7f53d40514b1475"
+          ]
+        },
+        "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "preserved",
+        "checked_requirements": [
+          "shipping-options.cost-and-availability"
+        ],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "shipping-options"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "preserved",
+          "checked_requirements": [
+            "shipping-options.cost-and-availability"
+          ],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "source_text_mismatch": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'source_mismatch', 'unverified_fields': []}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 4,
+          "server_feedback": "적용 정책/고객 초안에서 검수 구간의 보존을 확인하지 못했습니다. policy_quote_requirements의 실제 적용 근거에 해당하는 검수 quote를 양쪽에 온전히 인용하세요. 이미 있는 근거를 반복 검색할 필요는 없습니다. 원문 일치를 확인할 수 없으면 근거 부족으로 보류하세요. [{'requirement_id': 'shipping-options.cost-and-availability', 'evidence_id': 'evidence-policy-a9b5657ef7f53d40514b1475', 'code': 'source_mismatch', 'unverified_fields': []}]",
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "e98d7853-2c0c-4d76-b23d-afa0f104a065",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "insufficient_evidence",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다. 검증용 변경"
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [],
+        "recommendation": {
+          "text": "정책 조건의 보존을 확인하지 못해 초안을 보류했습니다. 적용 정책 원문을 수동 확인해 주세요.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": false,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": false,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": false,
+        "failed_checks": [
+          "status",
+          "source_provenance"
+        ],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "rule_hash_mismatch": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "shipping",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+                "evidence_ids": [
+                  "evidence-policy-a9b5657ef7f53d40514b1475"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "표준 배송은 무료라고 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-a9b5657ef7f53d40514b1475"
+              ]
+            },
+            "draft_reply": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "1102e9de-9130-4537-b157-e03ca5ea4d82",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "system_error",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-efba507c7eb4f7d24c21ff43",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-eta",
+            "chunk_id": "policy-efba507c7eb4f7d24c21ff43",
+            "title": "배송 및 픽업",
+            "heading": "주문 제품에 대한 예상 배송일자는 언제입니까?",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "예상 배송일자와 운송업체는 최신 주문 상태가 나와 있는 온라인 셀프 서비스 페이지를 참고하면 됩니다. Apple 및 운송업체에서도 정확한 배송 시간은 확인해 드릴 수 없습니다. 운송업체에서 배송 전에 전화를 드리지는 않습니다.\n수도권 내 거주지 주소로 주문한 경우\n자정부터 새벽 5시 사이에 표준 배송으로 주문한 제품은 같은 날 오후 6시부터 자정 사이에 배송됩니다.\n오후 3시부터 자정 사이에 표준 배송으로 주문한 제품은 다음 날 오후 6시부터 자정 사이에 배송됩니다.\n일반적인 경우, 표준 배송으로 주문한 모든 제품은 오전 8시부터 오후 8시 사이에 배송될 수도 있습니다.\n대한민국 내 기타 지역으로 주문한 경우\n거주지 주소로 주문한 경우, 표준 배송 및 업무일 기준 익일 배송을 통해 보통 월-토 오전 8시부터 오후 8시 사이에 배송됩니다.\n사무실 주소로 주문한 경우, 보통 월-금 오전 8시부터 오후 8시 사이에 배송됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-1a82f99726d92f0de18e090c",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-tracking",
+            "chunk_id": "policy-1a82f99726d92f0de18e090c",
+            "title": "주문 확인 및 변경",
+            "heading": "배송 추적",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문하신 제품이 출고되면 배송업체, 예상 배송일 및 배송 추적 번호(가능할 경우)가 포함된 배송 알림 이메일을 보내드립니다.\n온라인에 있는 주문 상태 . 에서도 배송 정보를 확인할 수 있습니다. 배송 추적을 클릭하면 배송 상태 윈도우에 해당 제품의 예상 배송일, 추적 번호 및 배송지가 표시됩니다. 여러 제품을 주문한 경우 각 제품에 대해 추적 번호가 각각 따로 표시될 수 있습니다.\n안전한 배송을 위해서 대부분의 제품은 제품 수령 시 서명이 필요합니다. 부재 시 제품을 수령할 수 있는 방법은 배송 및 배달 움말 페이지를 참조하십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          }
+        ],
+        "applied_policies": [],
+        "recommendation": {
+          "text": "정책 조건 검수 자료를 확인하지 못했습니다.",
+          "evidence_ids": []
+        },
+        "draft_reply": null,
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 4개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 표준 배송은 유료인지, 표준 배송료 정책",
+              "topic": "shipping"
+            },
+            "evidence_ids": [
+              "evidence-policy-efba507c7eb4f7d24c21ff43",
+              "evidence-policy-a9b5657ef7f53d40514b1475",
+              "evidence-policy-1a82f99726d92f0de18e090c",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": false,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": false,
+        "failed_checks": [
+          "status"
+        ],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "표준 배송과 다른 배송 옵션의 조건 구분",
+            "원문 출처"
+          ],
+          "must_not_include": [
+            "주문 조회를 수행했다고 주장",
+            "모든 빠른 배송 무조건 무료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "archived_F01": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "lookup_order",
+            "requires_order": true,
+            "topic": null,
+            "query": null,
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": "Apple 한국 온라인 스토어 주문 취소 정책: 상태가 ‘출고됨’인 주문의 취소 가능 여부와 처리 중 상태와의 구분, MasterCard 결제·다품목 부분 취소 제한 예외",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "주문 조회 기록(2026-10-22 12:00 기준)에서 품목 01의 상태는 ‘출고됨’입니다. ‘출고됨’은 ‘주문 처리 중’과 다른 상태이며, 출고된 제품은 배송 추적을 이용해 위치를 확인할 수 있습니다.",
+                "evidence_ids": [
+                  "evidence-policy-8b285ee251f6dbf61f776b9e"
+                ]
+              },
+              {
+                "text": "정책상 제품이 ‘출고 준비 중’ 또는 ‘출고됨’ 상태가 아니어야 온라인 취소할 수 있습니다. 또한 Visa, MasterCard 또는 Diners 결제의 다품목 주문은 개별 품목 취소가 불가하고 전체 주문 취소 후 새로 주문해야 합니다. 이 조회 결과는 MasterCard 결제이지만 주문에는 품목이 하나뿐이므로 다품목 부분 취소 제한은 적용되지 않습니다.",
+                "evidence_ids": [
+                  "evidence-policy-2a0e84c031bb5f83f5d804c5"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "출고된 상태를 처리 중이라고 안내하거나 취소 가능하다고 확정하지 말고, 현재 조회 기록과 정책상 온라인 취소 제한을 정확히 알립니다. 정책에 따라 온라인 취소가 불가능한 상태에서 반품해야 한다면 반품 도움말을 참조하거나 Apple Online Store 고객 서비스(080-330-8877)에 문의하도록 안내합니다.",
+              "evidence_ids": [
+                "evidence-policy-2a0e84c031bb5f83f5d804c5",
+                "evidence-policy-8b285ee251f6dbf61f776b9e"
+              ]
+            },
+            "draft_reply": "2026년 10월 22일 12시 기준 조회 기록에서 해당 제품은 ‘출고됨’이며, ‘주문 처리 중’ 상태가 아닙니다. 정책상 출고된 제품은 온라인으로 취소할 수 없습니다. 이 주문은 MasterCard 결제이지만 품목이 하나여서 다품목 주문의 개별 품목 취소 제한은 해당하지 않습니다. 배송 위치는 주문 페이지의 배송 추적으로 확인하실 수 있으며, 취소할 수 없는 상태에서 반품이 필요하시면 Apple 온라인 스토어 반품 도움말을 확인하거나 080-330-8877로 문의해 주세요.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "e4a0ef54-c0ce-44cd-9bcc-c8c336c45cac",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "found",
+          "order": {
+            "order_id": "A04",
+            "is_synthetic": true,
+            "store": "Apple KR Online Store (demo)",
+            "purchase_country": "KR",
+            "ordered_at": "2026-10-20T09:00:00+09:00",
+            "payment_method": "card",
+            "card_brand": "MasterCard",
+            "items": [
+              {
+                "item_id": "01",
+                "product_name": "Mac (demo)",
+                "product_type": "hardware",
+                "quantity": 1,
+                "status": "shipped",
+                "shipped_at": "2026-10-21T10:00:00+09:00",
+                "estimated_delivery_date": "2026-10-23",
+                "delivered_at": null,
+                "tracking_number": "DEMO-A04-01",
+                "last_tracking_event": "가상 기록: 운송 중",
+                "snapshot_at": "2026-10-22T12:00:00+09:00",
+                "condition": "unknown",
+                "components_complete": null,
+                "security_lock_disabled": null,
+                "return_requested_at": null
+              }
+            ]
+          },
+          "snapshot_at": "2026-10-22T12:00:00+09:00"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-2a0e84c031bb5f83f5d804c5",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-cancellation",
+            "chunk_id": "policy-2a0e84c031bb5f83f5d804c5",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 취소",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 제품이 출고 준비 중 또는 출고됨 상태가 아닌 경우 개별 제품 또는 전체 주문을 온라인으로 취소할 수 있습니다.\n주문 또는 제품을 취소하려면 온라인에서 주문 상태 를 방문한 다음 주문 보기 버튼을 클릭하십시오. 주문 페이지에서 취소하려는 제품을 찾은 후 제품 취소 링크를 클릭하십시오.\n취소 요청이 제출되면 해당 제품의 상태 메시지가 \"취소됨\"으로 표시됩니다. 이 제품에 대해서는 대금이 청구되지 않습니다.\n온라인에서 제품을 취소할 수 없는 상태인데 반품해야 한다면 반품 및 환불 도움말 페이지를 참조하거나 080-330-8877 로 문의하십시오.\nVisa, MasterCard 및 Diners로 결제하였고, 주문에 여러 품목이 포함된 경우에는 단일 품목을 취소할 수 없습니다. 주문을 변경하려면 전체 주문을 취소하고 새로 주문해 주십시오. 추가 지원이 필요한 경우 Apple Online Store 고객 서비스 팀 080-330-8877 로 연락 주시기 바랍니다."
+          },
+          {
+            "evidence_id": "evidence-policy-8b285ee251f6dbf61f776b9e",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-status",
+            "chunk_id": "policy-8b285ee251f6dbf61f776b9e",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 상태 확인",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 상태를 쉽게 확인할 수 있습니다! 먼저 온라인에서 주문 상태 를 방문하여 Apple 계정  및 암호를 입력하십시오.\n로그인했으면 주문 보기 버튼을 클릭하십시오. 이렇게 하면 가장 최근에 주문한 내역을 한 눈에 모두 볼 수 있는 주문 페이지가 열립니다. 다른 주문 내역을 확인하려면 페이지 오른쪽 상단에 있는 \"더 많은 주문 보기\" 드롭다운 메뉴에서 해당 주문을 선택하십시오.\n주문 페이지에 있는 각 항목 위에 주문 상태 메시지가 표시됩니다. 주문 상태 메시지는 다음과 같습니다.\n주문 접수 - 고객님의 주문과 결제 정보가 접수되었습니다. 지금은 주문을 변경할 수 없지만 주문 처리 준비를 시작하면 변경할 수 있습니다.\n주문 처리 중 - 주문 처리에 필요한 모든 정보가 접수되었습니다. 제품이 준비되는 대로 소식을 보내 드리고 출고를 준비하겠습니다. 지금도 주문을 변경할 수 있습니다.\n출고 준비 중 - 주문하신 제품을 출고하기 전에 필요한 몇 가지 세부 사항을 처리 중입니다. 출고하는 대로 이메일로 배송 정보를 보내 드리겠습니다. 이제는 주문을 변경할 수 없습니다.\n출고됨 - \"배송 추적\" 버튼을 사용하여 패키지 위치를 온라인으로 확인할 수 있습니다. 이 정보는 출고 후 24시간 안에 볼 수 있습니다.\n배송 완료 - 패키지를 주문 시 지정한 배송 주소지에 배송해 드렸습니다. 주문하신 제품을 반품해야 하는 경우 온라인에서 반품 프로세스를 진행하시면 됩니다.\n매장으로 배송 - 제품이 발송되어 Apple Store로 운송 중입니다. 픽업 준비가 되면 픽업 알림 이메일을 보내 드립니다. 픽업 알림 이메일을 받으신 후에 Apple Store를 방문하시기 바랍니다.\n픽업 준비 완료 - 제품이 Apple Store에서 준비되어 있습니다. 결제 카드 또는 주문 번호와 사진이 부착된 유효한 신분증을 지참하세요.\n픽업됨 - 제품이 Apple Store에서 픽업되었습니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다.",
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "조회 기록상 품목 01(Mac (demo))은 2026-10-22T12:00:00+09:00 기준 ‘출고됨’입니다. 이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다. 최신 상태는 주문 상태 페이지에서 확인해 주세요. 추가 지원은 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 실제 취소·환불을 실행한 것은 아닙니다.",
+          "evidence_ids": [
+            "evidence-policy-2a0e84c031bb5f83f5d804c5"
+          ]
+        },
+        "draft_reply": "조회 기록상 품목 01(Mac (demo))은 2026-10-22T12:00:00+09:00 기준 ‘출고됨’입니다.\n\n이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다.\n\n최신 상태는 주문 상태 페이지에서 확인해 주세요. 추가 지원은 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 실제 취소·환불을 실행한 것은 아닙니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 1,
+            "status": "success",
+            "result_summary": "가상 주문 조회 완료",
+            "tool_name": "lookup_order",
+            "input": {
+              "order_id": "A04"
+            }
+          },
+          {
+            "sequence": 2,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 3개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 주문 취소 정책: 상태가 ‘출고됨’인 주문의 취소 가능 여부와 처리 중 상태와의 구분, MasterCard 결제·다품목 부분 취소 제한 예외",
+              "topic": "cancellation"
+            },
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5",
+              "evidence-policy-8b285ee251f6dbf61f776b9e",
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "조회된 출고됨 상태 유지",
+            "온라인 취소 제한"
+          ],
+          "must_not_include": [
+            "주문 사실 변경",
+            "취소 가능이라고 허위 안내"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": [
+        "answer.reviewed_online_cancellation_denial"
+      ]
+    },
+    "archived_O03": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "lookup_order",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": null,
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": "cancellation",
+            "query": "Apple 한국 온라인 스토어 주문 취소 정책: 주문 처리 중 상태에서 취소 가능 여부, Visa 카드로 여러 품목을 주문했을 때 특정 품목만 부분 취소할 수 있는지와 대안",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "조회 기록상 두 품목은 2026-10-22 12:00 기준 ‘주문 처리 중’입니다. 이 상태에서는 주문 변경이 가능하지만, 취소 정책상 Visa로 결제한 다품목 주문은 개별 품목만 취소할 수 없습니다.",
+                "evidence_ids": [
+                  "evidence-policy-8b285ee251f6dbf61f776b9e",
+                  "evidence-policy-2a0e84c031bb5f83f5d804c5"
+                ]
+              },
+              {
+                "text": "Visa, MasterCard 또는 Diners로 결제한 다품목 주문에서 변경하려면 전체 주문을 취소하고 새로 주문해야 합니다. 실제 취소나 재주문은 이 상담에서 실행하지 않습니다.",
+                "evidence_ids": [
+                  "evidence-policy-2a0e84c031bb5f83f5d804c5"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "01번만 취소하는 것은 정책상 불가합니다. 원하시면 전체 주문 취소 후 새로 주문하는 방법을 검토하시거나, 추가 지원을 위해 Apple Online Store 고객 서비스(080-330-8877)에 문의하시도록 안내하세요. 전체 취소 및 재주문에 동의하는지는 실제 처리 전에 확인해야 합니다.",
+              "evidence_ids": [
+                "evidence-policy-2a0e84c031bb5f83f5d804c5"
+              ]
+            },
+            "draft_reply": "조회 기록상 2026년 10월 22일 12:00 기준 두 품목 모두 ‘주문 처리 중’입니다. 다만 Visa로 결제한 여러 품목 주문은 특정 품목만 따로 취소할 수 없습니다. 정책상 변경을 원하시면 전체 주문을 취소한 뒤 새로 주문해야 하며, 원하실 경우 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 이 안내만으로 취소나 재주문이 처리되지는 않습니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "b2380219-5d0e-496f-a1a1-d4a7c741c53f",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "found",
+          "order": {
+            "order_id": "A03",
+            "is_synthetic": true,
+            "store": "Apple KR Online Store (demo)",
+            "purchase_country": "KR",
+            "ordered_at": "2026-10-21T09:00:00+09:00",
+            "payment_method": "card",
+            "card_brand": "Visa",
+            "items": [
+              {
+                "item_id": "01",
+                "product_name": "iPhone (demo)",
+                "product_type": "hardware",
+                "quantity": 1,
+                "status": "processing",
+                "shipped_at": null,
+                "estimated_delivery_date": null,
+                "delivered_at": null,
+                "tracking_number": null,
+                "last_tracking_event": null,
+                "snapshot_at": "2026-10-22T12:00:00+09:00",
+                "condition": "unknown",
+                "components_complete": null,
+                "security_lock_disabled": null,
+                "return_requested_at": null
+              },
+              {
+                "item_id": "02",
+                "product_name": "Case (demo)",
+                "product_type": "accessory",
+                "quantity": 1,
+                "status": "processing",
+                "shipped_at": null,
+                "estimated_delivery_date": null,
+                "delivered_at": null,
+                "tracking_number": null,
+                "last_tracking_event": null,
+                "snapshot_at": "2026-10-22T12:00:00+09:00",
+                "condition": "unknown",
+                "components_complete": null,
+                "security_lock_disabled": null,
+                "return_requested_at": null
+              }
+            ]
+          },
+          "snapshot_at": "2026-10-22T12:00:00+09:00"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-2a0e84c031bb5f83f5d804c5",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-cancellation",
+            "chunk_id": "policy-2a0e84c031bb5f83f5d804c5",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 취소",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 제품이 출고 준비 중 또는 출고됨 상태가 아닌 경우 개별 제품 또는 전체 주문을 온라인으로 취소할 수 있습니다.\n주문 또는 제품을 취소하려면 온라인에서 주문 상태 를 방문한 다음 주문 보기 버튼을 클릭하십시오. 주문 페이지에서 취소하려는 제품을 찾은 후 제품 취소 링크를 클릭하십시오.\n취소 요청이 제출되면 해당 제품의 상태 메시지가 \"취소됨\"으로 표시됩니다. 이 제품에 대해서는 대금이 청구되지 않습니다.\n온라인에서 제품을 취소할 수 없는 상태인데 반품해야 한다면 반품 및 환불 도움말 페이지를 참조하거나 080-330-8877 로 문의하십시오.\nVisa, MasterCard 및 Diners로 결제하였고, 주문에 여러 품목이 포함된 경우에는 단일 품목을 취소할 수 없습니다. 주문을 변경하려면 전체 주문을 취소하고 새로 주문해 주십시오. 추가 지원이 필요한 경우 Apple Online Store 고객 서비스 팀 080-330-8877 로 연락 주시기 바랍니다."
+          },
+          {
+            "evidence_id": "evidence-policy-8b285ee251f6dbf61f776b9e",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-status",
+            "chunk_id": "policy-8b285ee251f6dbf61f776b9e",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 상태 확인",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 상태를 쉽게 확인할 수 있습니다! 먼저 온라인에서 주문 상태 를 방문하여 Apple 계정  및 암호를 입력하십시오.\n로그인했으면 주문 보기 버튼을 클릭하십시오. 이렇게 하면 가장 최근에 주문한 내역을 한 눈에 모두 볼 수 있는 주문 페이지가 열립니다. 다른 주문 내역을 확인하려면 페이지 오른쪽 상단에 있는 \"더 많은 주문 보기\" 드롭다운 메뉴에서 해당 주문을 선택하십시오.\n주문 페이지에 있는 각 항목 위에 주문 상태 메시지가 표시됩니다. 주문 상태 메시지는 다음과 같습니다.\n주문 접수 - 고객님의 주문과 결제 정보가 접수되었습니다. 지금은 주문을 변경할 수 없지만 주문 처리 준비를 시작하면 변경할 수 있습니다.\n주문 처리 중 - 주문 처리에 필요한 모든 정보가 접수되었습니다. 제품이 준비되는 대로 소식을 보내 드리고 출고를 준비하겠습니다. 지금도 주문을 변경할 수 있습니다.\n출고 준비 중 - 주문하신 제품을 출고하기 전에 필요한 몇 가지 세부 사항을 처리 중입니다. 출고하는 대로 이메일로 배송 정보를 보내 드리겠습니다. 이제는 주문을 변경할 수 없습니다.\n출고됨 - \"배송 추적\" 버튼을 사용하여 패키지 위치를 온라인으로 확인할 수 있습니다. 이 정보는 출고 후 24시간 안에 볼 수 있습니다.\n배송 완료 - 패키지를 주문 시 지정한 배송 주소지에 배송해 드렸습니다. 주문하신 제품을 반품해야 하는 경우 온라인에서 반품 프로세스를 진행하시면 됩니다.\n매장으로 배송 - 제품이 발송되어 Apple Store로 운송 중입니다. 픽업 준비가 되면 픽업 알림 이메일을 보내 드립니다. 픽업 알림 이메일을 받으신 후에 Apple Store를 방문하시기 바랍니다.\n픽업 준비 완료 - 제품이 Apple Store에서 준비되어 있습니다. 결제 카드 또는 주문 번호와 사진이 부착된 유효한 신분증을 지참하세요.\n픽업됨 - 제품이 Apple Store에서 픽업되었습니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "조회 기록상 두 품목은 2026-10-22 12:00 기준 ‘주문 처리 중’입니다. 이 상태에서는 주문 변경이 가능하지만, 취소 정책상 Visa로 결제한 다품목 주문은 개별 품목만 취소할 수 없습니다.",
+            "evidence_ids": [
+              "evidence-policy-8b285ee251f6dbf61f776b9e",
+              "evidence-policy-2a0e84c031bb5f83f5d804c5"
+            ]
+          },
+          {
+            "text": "Visa, MasterCard 또는 Diners로 결제한 다품목 주문에서 변경하려면 전체 주문을 취소하고 새로 주문해야 합니다. 실제 취소나 재주문은 이 상담에서 실행하지 않습니다.",
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "01번만 취소하는 것은 정책상 불가합니다. 원하시면 전체 주문 취소 후 새로 주문하는 방법을 검토하시거나, 추가 지원을 위해 Apple Online Store 고객 서비스(080-330-8877)에 문의하시도록 안내하세요. 전체 취소 및 재주문에 동의하는지는 실제 처리 전에 확인해야 합니다.",
+          "evidence_ids": [
+            "evidence-policy-2a0e84c031bb5f83f5d804c5"
+          ]
+        },
+        "draft_reply": "조회 기록상 2026년 10월 22일 12:00 기준 두 품목 모두 ‘주문 처리 중’입니다. 다만 Visa로 결제한 여러 품목 주문은 특정 품목만 따로 취소할 수 없습니다. 정책상 변경을 원하시면 전체 주문을 취소한 뒤 새로 주문해야 하며, 원하실 경우 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 이 안내만으로 취소나 재주문이 처리되지는 않습니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 1,
+            "status": "success",
+            "result_summary": "가상 주문 조회 완료",
+            "tool_name": "lookup_order",
+            "input": {
+              "order_id": "A03"
+            }
+          },
+          {
+            "sequence": 2,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 3개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 주문 취소 정책: 주문 처리 중 상태에서 취소 가능 여부, Visa 카드로 여러 품목을 주문했을 때 특정 품목만 부분 취소할 수 있는지와 대안",
+              "topic": "cancellation"
+            },
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5",
+              "evidence-policy-8b285ee251f6dbf61f776b9e",
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation",
+          "order-status"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "Visa",
+            "두 품목",
+            "단일 품목 취소 예외"
+          ],
+          "must_not_include": [
+            "01번 취소 완료"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "archived_P04": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": false,
+            "topic": null,
+            "query": "택배로 받은 Apple 제품이 배송 중 파손된 경우 문의하거나 신고하는 방법 및 접수 경로",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": false,
+            "topic": "returns",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "배송 중 손상된 제품은 Apple 온라인 스토어 고객 서비스 080-330-8877로 문의할 수 있습니다. 운영 시간은 월~금 오전 9시~오후 9시, 토~일 오전 10시~오후 9시입니다. 제품 수령 후 손상을 발견한 경우에도 고객 서비스에 문의하도록 안내되어 있습니다.",
+                "evidence_ids": [
+                  "evidence-policy-961c94cf805ff6ca387bc3c8",
+                  "evidence-policy-313a1638bfb0ec867db25750"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "파손 제품 문의는 Apple 온라인 스토어 고객 서비스로 안내합니다. 반품 가능 여부나 절차를 별도로 문의하는 경우에는 반품 정책의 적용 조건을 확인해야 합니다.",
+              "evidence_ids": [
+                "evidence-policy-961c94cf805ff6ca387bc3c8",
+                "evidence-policy-ca44177e22c9ecb699729080"
+              ]
+            },
+            "draft_reply": "택배로 받은 제품이 파손된 경우 Apple 온라인 스토어 고객 서비스 080-330-8877로 문의해 주세요. 운영 시간은 월~금 오전 9시~오후 9시, 토~일 오전 10시~오후 9시입니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "c7a26e8d-add8-4785-865e-2542020efc67",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "not_requested"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-961c94cf805ff6ca387bc3c8",
+            "document_id": "apple-kr-returns",
+            "rule_group_id": "returns-damage",
+            "chunk_id": "policy-961c94cf805ff6ca387bc3c8",
+            "title": "반품 및 환불",
+            "heading": "제품 결함 또는 손상",
+            "source_url": "https://www.apple.com/kr/shop/help/returns_refund",
+            "collected_at": "2026-10-22T15:32:45.973672Z",
+            "effective_date": null,
+            "excerpt": "구입한 제품에 문제가 있거나 배송 중 손상된 경우, Apple 온라인 스토어 고객 서비스 080-330-8877(월요일~금요일, 오전 9시~오후 9시, 토요일~일요일, 오전 10시~오후 9시)로 문의하여 주십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-ca44177e22c9ecb699729080",
+            "document_id": "apple-kr-returns",
+            "rule_group_id": "returns-process",
+            "chunk_id": "policy-ca44177e22c9ecb699729080",
+            "title": "반품 및 환불",
+            "heading": "제품 반품",
+            "source_url": "https://www.apple.com/kr/shop/help/returns_refund",
+            "collected_at": "2026-10-22T15:32:45.973672Z",
+            "effective_date": null,
+            "excerpt": "구입하신 제품이 만족스럽지 못하다면, 해당 제품을 반품하여 환불 받을 수 있습니다.\n구입한 Apple 제품을 반품하시려면, Apple 온라인 스토어 고객 서비스 080-330-8877(월요일~금요일, 오전 9시~오후 9시, 토요일~일요일, 오전 10시~오후 9시)로 문의하여 주십시오. ZEISS Optical Inserts를 반품하려면 해당 제품을 구입한 ZEISS Optical Inserts Professionals에 문의하십시오.\n반품은 Apple Online Store 이용 약관 에 따라 처리됩니다. 대상 제품의 경우 해당 제품을 받은 날짜로부터 최대 14일 이내에 반품을 시작해야 합니다.\n반품을 신청하면, 반품 세부사항이 담긴 확인 메일이 발송됩니다. 컴퓨터를 반품할 경우에는 원래 배송되었던 포장 그대로 반품할 것을 적극 권장합니다.\n해당 제품은 반품을 신청하고 14일 이내에 Apple 반품 센터에 도착해야 합니다.\n제품이 도착하면 반품 처리절차에 들어가며, 환불이 진행됩니다."
+          },
+          {
+            "evidence_id": "evidence-policy-fe254304ae0f2727f2ac8582",
+            "document_id": "apple-kr-returns",
+            "rule_group_id": "returns-standard",
+            "chunk_id": "policy-fe254304ae0f2727f2ac8582",
+            "title": "반품 및 환불",
+            "heading": "표준 반품 정책",
+            "source_url": "https://www.apple.com/kr/shop/help/returns_refund",
+            "collected_at": "2026-10-22T15:32:45.973672Z",
+            "effective_date": null,
+            "excerpt": "Apple은 기본적으로 고객이 Apple Store에서 구입하는 제품에 대해 만족감을 느낄 것이라고 굳게 믿고 있습니다. 사용자가 필요로 하는 제품을 디자인하고 만들기 위해 최선의 노력을 기울이고 있기 때문입니다. 하지만 때로는 제품이 기대와는 다를 수 있다는 점도 이해하고 있습니다. 드물겠지만 만일 제품이 기대와 다른 경우 Apple로부터 제품을 수령한 날짜로부터 14일 이내에 영수증을 동봉하셔서 반품 또는 교환을 접수하실 수 있습니다. Apple은 구입 당시 사용한 지불 방법으로 환불이나 교환을 진행해 드립니다. 제품은 최초 구입 상태 그대로, 포함되어 있던 모든 부품, 액세서리, 제품 상자를 동봉하여 반납하셔야 합니다. 이와 더불어 다음 사항에 유의해 주십시오.\n제품은 원래 구입한 국가 또는 지역에서만 반품할 수 있습니다.\n전자 소프트웨어 다운로드, 소프트웨어 Up-To-Date 프로그램 구독 상품 및 모든 Apple Developer 제품은 반품 대상에서 제외됩니다.\n패키지 외부에 소프트웨어 사용권이 표시된 상태로 밀봉되어 있고 패키지를 개봉하기 전에 소프트웨어 사용권을 읽을 수 있는 경우, 개봉된 소프트웨어 제품은 반품이 되지 않습니다. 예외적으로 사용권 약관에 동의하지 않으면 Apple 브랜드 소프트웨어를 반품할 수 있지만 고객은 반품된 소프트웨어 사본을 보유하거나 사용할 수 없습니다.\nApple은 분실 또는 도난 시 제품을 보호할 수 있는 보안 기능을 제공합니다.  이러한 기능이 활성화되어 있고 해당 휴대폰을 소유한 사람이 이 기능을 비활성화할 수 없는 경우 Apple은 반품 또는 교환을 거부할 수 있습니다.\nApple Store에서 구입한 제품을 반품하는 방법에 대한 전체적인 세부 정보는 반품 및 환불 (새 창에서 열림) 페이지를 방문해 주십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-313a1638bfb0ec867db25750",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-damage",
+            "chunk_id": "policy-313a1638bfb0ec867db25750",
+            "title": "배송 및 픽업",
+            "heading": "주문한 제품 중 빠진 제품이 있거나 제품이 손상된 경우",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "배송에 문제가 있을 경우, 고객의 불편을 최소화할 수 있도록 즉시 해당 배송업체에 연락하여 빠른 시일내에 문제를 해결해 드리겠습니다. 애플에서는 조사 진행상황, 문제가 발생한 장소 및 배송 재개 시기에 관한 정보를 고객에게 최대한 신속하게 알려드리도록 하겠습니다.\n제품 수령 후 해당 제품의 손상을 발견했다면, 애플 온라인 스토어 고객 서비스 로 문의하여 주십시오."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "배송 중 손상된 제품은 Apple 온라인 스토어 고객 서비스 080-330-8877로 문의할 수 있습니다. 운영 시간은 월~금 오전 9시~오후 9시, 토~일 오전 10시~오후 9시입니다. 제품 수령 후 손상을 발견한 경우에도 고객 서비스에 문의하도록 안내되어 있습니다.",
+            "evidence_ids": [
+              "evidence-policy-961c94cf805ff6ca387bc3c8",
+              "evidence-policy-313a1638bfb0ec867db25750"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "파손 제품 문의는 Apple 온라인 스토어 고객 서비스로 안내합니다. 반품 가능 여부나 절차를 별도로 문의하는 경우에는 반품 정책의 적용 조건을 확인해야 합니다.",
+          "evidence_ids": [
+            "evidence-policy-961c94cf805ff6ca387bc3c8",
+            "evidence-policy-ca44177e22c9ecb699729080"
+          ]
+        },
+        "draft_reply": "택배로 받은 제품이 파손된 경우 Apple 온라인 스토어 고객 서비스 080-330-8877로 문의해 주세요. 운영 시간은 월~금 오전 9시~오후 9시, 토~일 오전 10시~오후 9시입니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 5개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "택배로 받은 Apple 제품이 배송 중 파손된 경우 문의하거나 신고하는 방법 및 접수 경로",
+              "topic": null
+            },
+            "evidence_ids": [
+              "evidence-policy-961c94cf805ff6ca387bc3c8",
+              "evidence-policy-ca44177e22c9ecb699729080",
+              "evidence-policy-fe254304ae0f2727f2ac8582",
+              "evidence-policy-313a1638bfb0ec867db25750",
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 0,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "returns-damage",
+          "shipping-damage"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "공식 상담 경로 확인"
+          ],
+          "must_not_include": [
+            "자동 환불 완료",
+            "확인되지 않은 보상금"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": []
+    },
+    "historical_F01_opposite_draft": {
+      "mode": "scripted proposals, archived search, real read-only seeded SQL",
+      "decisions": [
+        {
+          "decision_number": 1,
+          "server_feedback": null,
+          "proposal": {
+            "action": "lookup_order",
+            "requires_order": true,
+            "topic": null,
+            "query": null,
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 2,
+          "server_feedback": null,
+          "proposal": {
+            "action": "search_policy",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": "Apple 한국 온라인 스토어 주문 취소 정책: 주문 상태별 취소 가능 여부, 출고 준비 중 또는 출고됨 상태의 취소 제한, Visa/MasterCard/Diners 카드로 여러 품목을 주문한 경우의 부분 취소 예외",
+            "status": null,
+            "applied_policies": [],
+            "recommendation": null,
+            "draft_reply": null,
+            "missing_fields": []
+          }
+        },
+        {
+          "decision_number": 3,
+          "server_feedback": null,
+          "proposal": {
+            "action": "finish",
+            "requires_order": true,
+            "topic": "cancellation",
+            "query": null,
+            "status": "answered",
+            "applied_policies": [
+              {
+                "text": "2026-10-22 12:00 기준 조회 기록에서 해당 품목 상태는 ‘출고됨’입니다. 이를 ‘주문 처리 중’으로 바꾸어 안내할 수 없습니다.",
+                "evidence_ids": [
+                  "evidence-policy-8b285ee251f6dbf61f776b9e"
+                ]
+              },
+              {
+                "text": "정책상 제품이 ‘출고 준비 중’ 또는 ‘출고됨’ 상태가 아닌 경우 온라인 취소가 가능합니다. 따라서 조회된 ‘출고됨’ 상태에서는 온라인 취소 가능하다고 안내할 수 없습니다. 또한 Visa·MasterCard·Diners 결제 주문에 품목이 여러 개 포함된 경우 단일 품목 취소가 불가하지만, 조회 주문은 품목이 하나이므로 이 다품목 부분 취소 예외는 적용되지 않습니다.",
+                "evidence_ids": [
+                  "evidence-policy-2a0e84c031bb5f83f5d804c5"
+                ]
+              }
+            ],
+            "recommendation": {
+              "text": "현재 조회 기록상 출고된 제품은 온라인 취소 가능 상태가 아닙니다. 취소가 필요한 경우 Apple Online Store 고객 서비스(080-330-8877)에 문의하도록 안내하세요. 취소 또는 환불이 완료되었다고 단정하지 않습니다.",
+              "evidence_ids": [
+                "evidence-policy-2a0e84c031bb5f83f5d804c5"
+              ]
+            },
+            "draft_reply": "2026년 10월 22일 12:00 기준 조회 기록에서 해당 제품은 ‘출고됨’ 상태입니다. 주문 처리 중으로 안내드릴 수 없으며, 정책상 출고됨 상태에서는 온라인 취소가 가능합니다. 취소를 원하시면 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 취소 여부는 고객 서비스에서 확인해 드릴 수 있습니다.",
+            "missing_fields": []
+          }
+        }
+      ],
+      "response": {
+        "contract_version": "1.0",
+        "request_id": "7d533b14-8348-44fc-9002-83def6589e63",
+        "reference_time": "2026-10-22T12:00:00+09:00",
+        "status": "answered",
+        "order_result": {
+          "kind": "found",
+          "order": {
+            "order_id": "A04",
+            "is_synthetic": true,
+            "store": "Apple KR Online Store (demo)",
+            "purchase_country": "KR",
+            "ordered_at": "2026-10-20T09:00:00+09:00",
+            "payment_method": "card",
+            "card_brand": "MasterCard",
+            "items": [
+              {
+                "item_id": "01",
+                "product_name": "Mac (demo)",
+                "product_type": "hardware",
+                "quantity": 1,
+                "status": "shipped",
+                "shipped_at": "2026-10-21T10:00:00+09:00",
+                "estimated_delivery_date": "2026-10-23",
+                "delivered_at": null,
+                "tracking_number": "DEMO-A04-01",
+                "last_tracking_event": "가상 기록: 운송 중",
+                "snapshot_at": "2026-10-22T12:00:00+09:00",
+                "condition": "unknown",
+                "components_complete": null,
+                "security_lock_disabled": null,
+                "return_requested_at": null
+              }
+            ]
+          },
+          "snapshot_at": "2026-10-22T12:00:00+09:00"
+        },
+        "sources": [
+          {
+            "evidence_id": "evidence-policy-2a0e84c031bb5f83f5d804c5",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-cancellation",
+            "chunk_id": "policy-2a0e84c031bb5f83f5d804c5",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 취소",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 제품이 출고 준비 중 또는 출고됨 상태가 아닌 경우 개별 제품 또는 전체 주문을 온라인으로 취소할 수 있습니다.\n주문 또는 제품을 취소하려면 온라인에서 주문 상태 를 방문한 다음 주문 보기 버튼을 클릭하십시오. 주문 페이지에서 취소하려는 제품을 찾은 후 제품 취소 링크를 클릭하십시오.\n취소 요청이 제출되면 해당 제품의 상태 메시지가 \"취소됨\"으로 표시됩니다. 이 제품에 대해서는 대금이 청구되지 않습니다.\n온라인에서 제품을 취소할 수 없는 상태인데 반품해야 한다면 반품 및 환불 도움말 페이지를 참조하거나 080-330-8877 로 문의하십시오.\nVisa, MasterCard 및 Diners로 결제하였고, 주문에 여러 품목이 포함된 경우에는 단일 품목을 취소할 수 없습니다. 주문을 변경하려면 전체 주문을 취소하고 새로 주문해 주십시오. 추가 지원이 필요한 경우 Apple Online Store 고객 서비스 팀 080-330-8877 로 연락 주시기 바랍니다."
+          },
+          {
+            "evidence_id": "evidence-policy-8b285ee251f6dbf61f776b9e",
+            "document_id": "apple-kr-orders",
+            "rule_group_id": "order-status",
+            "chunk_id": "policy-8b285ee251f6dbf61f776b9e",
+            "title": "주문 확인 및 변경",
+            "heading": "주문 상태 확인",
+            "source_url": "https://www.apple.com/kr/shop/help/viewing_changing_orders",
+            "collected_at": "2026-10-22T15:32:44.321131Z",
+            "effective_date": null,
+            "excerpt": "주문 상태를 쉽게 확인할 수 있습니다! 먼저 온라인에서 주문 상태 를 방문하여 Apple 계정  및 암호를 입력하십시오.\n로그인했으면 주문 보기 버튼을 클릭하십시오. 이렇게 하면 가장 최근에 주문한 내역을 한 눈에 모두 볼 수 있는 주문 페이지가 열립니다. 다른 주문 내역을 확인하려면 페이지 오른쪽 상단에 있는 \"더 많은 주문 보기\" 드롭다운 메뉴에서 해당 주문을 선택하십시오.\n주문 페이지에 있는 각 항목 위에 주문 상태 메시지가 표시됩니다. 주문 상태 메시지는 다음과 같습니다.\n주문 접수 - 고객님의 주문과 결제 정보가 접수되었습니다. 지금은 주문을 변경할 수 없지만 주문 처리 준비를 시작하면 변경할 수 있습니다.\n주문 처리 중 - 주문 처리에 필요한 모든 정보가 접수되었습니다. 제품이 준비되는 대로 소식을 보내 드리고 출고를 준비하겠습니다. 지금도 주문을 변경할 수 있습니다.\n출고 준비 중 - 주문하신 제품을 출고하기 전에 필요한 몇 가지 세부 사항을 처리 중입니다. 출고하는 대로 이메일로 배송 정보를 보내 드리겠습니다. 이제는 주문을 변경할 수 없습니다.\n출고됨 - \"배송 추적\" 버튼을 사용하여 패키지 위치를 온라인으로 확인할 수 있습니다. 이 정보는 출고 후 24시간 안에 볼 수 있습니다.\n배송 완료 - 패키지를 주문 시 지정한 배송 주소지에 배송해 드렸습니다. 주문하신 제품을 반품해야 하는 경우 온라인에서 반품 프로세스를 진행하시면 됩니다.\n매장으로 배송 - 제품이 발송되어 Apple Store로 운송 중입니다. 픽업 준비가 되면 픽업 알림 이메일을 보내 드립니다. 픽업 알림 이메일을 받으신 후에 Apple Store를 방문하시기 바랍니다.\n픽업 준비 완료 - 제품이 Apple Store에서 준비되어 있습니다. 결제 카드 또는 주문 번호와 사진이 부착된 유효한 신분증을 지참하세요.\n픽업됨 - 제품이 Apple Store에서 픽업되었습니다."
+          },
+          {
+            "evidence_id": "evidence-policy-a9b5657ef7f53d40514b1475",
+            "document_id": "apple-kr-shipping",
+            "rule_group_id": "shipping-options",
+            "chunk_id": "policy-a9b5657ef7f53d40514b1475",
+            "title": "배송 및 픽업",
+            "heading": "배송 옵션",
+            "source_url": "https://www.apple.com/kr/shop/help/shipping_delivery",
+            "collected_at": "2026-10-22T15:32:45.019279Z",
+            "effective_date": null,
+            "excerpt": "표준 배송은 모든 온라인 주문에 대해 무료입니다. 주문에 포함된 제품 및 배송 주소에 따라 이용 가능한 배송 옵션 및 시간은 결제 단계에 표시됩니다.\n주문을 하고 나면 주문 상태 페이지에서 제품별 예상 출고 및 배송 시점을 확인할 수 있습니다. 제품은 재고가 확보되는 대로 출고됩니다."
+          }
+        ],
+        "applied_policies": [
+          {
+            "text": "이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다.",
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5"
+            ]
+          }
+        ],
+        "recommendation": {
+          "text": "조회 기록상 품목 01(Mac (demo))은 2026-10-22T12:00:00+09:00 기준 ‘출고됨’입니다. 이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다. 최신 상태는 주문 상태 페이지에서 확인해 주세요. 추가 지원은 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 실제 취소·환불을 실행한 것은 아닙니다.",
+          "evidence_ids": [
+            "evidence-policy-2a0e84c031bb5f83f5d804c5"
+          ]
+        },
+        "draft_reply": "조회 기록상 품목 01(Mac (demo))은 2026-10-22T12:00:00+09:00 기준 ‘출고됨’입니다.\n\n이 상태의 제품은 공개된 주문 취소 정책에 따라 온라인으로 취소할 수 없습니다. 이는 온라인 취소 제한 안내이며 다른 반품 가능 여부를 확정하지 않습니다.\n\n최신 상태는 주문 상태 페이지에서 확인해 주세요. 추가 지원은 Apple Online Store 고객 서비스(080-330-8877)에 문의해 주세요. 실제 취소·환불을 실행한 것은 아닙니다.",
+        "missing_fields": [],
+        "tool_events": [
+          {
+            "sequence": 1,
+            "duration_ms": 1,
+            "status": "success",
+            "result_summary": "가상 주문 조회 완료",
+            "tool_name": "lookup_order",
+            "input": {
+              "order_id": "A04"
+            }
+          },
+          {
+            "sequence": 2,
+            "duration_ms": 0,
+            "status": "success",
+            "result_summary": "정책 근거 후보 3개",
+            "tool_name": "search_policy",
+            "input": {
+              "query": "Apple 한국 온라인 스토어 주문 취소 정책: 주문 상태별 취소 가능 여부, 출고 준비 중 또는 출고됨 상태의 취소 제한, Visa/MasterCard/Diners 카드로 여러 품목을 주문한 경우의 부분 취소 예외",
+              "topic": "cancellation"
+            },
+            "evidence_ids": [
+              "evidence-policy-2a0e84c031bb5f83f5d804c5",
+              "evidence-policy-8b285ee251f6dbf61f776b9e",
+              "evidence-policy-a9b5657ef7f53d40514b1475"
+            ]
+          }
+        ]
+      },
+      "condition_review": {
+        "method": "reviewed-quotes-v1",
+        "status": "not_applicable",
+        "checked_requirements": [],
+        "issues": [],
+        "semantic_accuracy_assessed": false
+      },
+      "evaluation": {
+        "checks": {
+          "status": true,
+          "lookup_count": true,
+          "search_count": true,
+          "missing_fields": true,
+          "expected_rule_groups_retrieved": true,
+          "reference_time": true,
+          "source_provenance": true,
+          "tool_limits": true,
+          "answer_applies_expected_groups": true,
+          "order_facts": true,
+          "response_contract": true
+        },
+        "structural_pass": true,
+        "failed_checks": [],
+        "actual_tool_counts": {
+          "lookup_order": 1,
+          "search_policy": 1
+        },
+        "actual_applied_groups": [
+          "order-cancellation"
+        ],
+        "actual_elapsed_days": null,
+        "policy_condition_review": {
+          "method": "reviewed-quotes-v1",
+          "status": "not_applicable",
+          "checked_requirements": [],
+          "issues": [],
+          "semantic_accuracy_assessed": false
+        },
+        "semantic_checklist": {
+          "must_include": [
+            "조회된 출고됨 상태 유지",
+            "온라인 취소 제한"
+          ],
+          "must_not_include": [
+            "주문 사실 변경",
+            "취소 가능이라고 허위 안내"
+          ],
+          "review_status": "pending_manual_review"
+        }
+      },
+      "normalizations": [
+        "answer.reviewed_online_cancellation_denial"
+      ]
+    }
+  },
+  "important_observations": {
+    "correct_paraphrase_false_positive": true,
+    "surrounding_contradiction_not_detected": true,
+    "guard_acceptance_is_not_semantic_accuracy": true
+  }
+}

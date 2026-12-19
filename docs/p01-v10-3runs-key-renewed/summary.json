@@ -1,0 +1,120 @@
+{
+  "scope": "approved real P01 x3 after local key renewal",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "real_model_calls_completed": 9,
+  "search_tool_calls": 3,
+  "order_lookup_calls": 0,
+  "runs": [
+    {
+      "run": 1,
+      "first_action": "search_policy",
+      "first_answer_quote_review": "review_required",
+      "first_answer_manual_source_comparison": {
+        "required_conditions_present": true,
+        "meaning_acceptable_for_this_question": true,
+        "quote_guard_false_positive": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "final_quote_review": "preserved",
+      "final_manual_source_comparison": {
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citation_consistent": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "condition_reconsiderations": 1,
+      "model_decisions": 3,
+      "tool_calls": 1,
+      "status": "answered",
+      "token_totals": {
+        "input_tokens": 10599,
+        "output_tokens": 456,
+        "total_tokens": 11055
+      }
+    },
+    {
+      "run": 2,
+      "first_action": "search_policy",
+      "first_answer_quote_review": "review_required",
+      "first_answer_manual_source_comparison": {
+        "required_conditions_present": true,
+        "meaning_acceptable_for_this_question": true,
+        "quote_guard_false_positive": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "final_quote_review": "preserved",
+      "final_manual_source_comparison": {
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citation_consistent": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "condition_reconsiderations": 1,
+      "model_decisions": 3,
+      "tool_calls": 1,
+      "status": "answered",
+      "token_totals": {
+        "input_tokens": 10593,
+        "output_tokens": 479,
+        "total_tokens": 11072
+      }
+    },
+    {
+      "run": 3,
+      "first_action": "search_policy",
+      "first_answer_quote_review": "review_required",
+      "first_answer_manual_source_comparison": {
+        "required_conditions_present": true,
+        "meaning_acceptable_for_this_question": true,
+        "quote_guard_false_positive": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "final_quote_review": "preserved",
+      "final_manual_source_comparison": {
+        "required_conditions_present": true,
+        "contradiction_found": false,
+        "irrelevant_extra_policy_found": false,
+        "citation_consistent": true,
+        "reviewer": "assistant direct comparison, not automated semantic grading"
+      },
+      "condition_reconsiderations": 1,
+      "model_decisions": 3,
+      "tool_calls": 1,
+      "status": "answered",
+      "token_totals": {
+        "input_tokens": 10601,
+        "output_tokens": 467,
+        "total_tokens": 11068
+      }
+    }
+  ],
+  "token_totals": {
+    "input_tokens": 31793,
+    "output_tokens": 1402,
+    "total_tokens": 33195
+  },
+  "cache_read_tokens": 19584,
+  "cache_creation_tokens": 12182,
+  "other_input_tokens": 27,
+  "cost_estimate_usd": {
+    "model_30m_cache_write_assumption": 0.00242229,
+    "model_12h_cache_write_assumption": 0.00394504,
+    "pricing_basis": "2026-12-19 official standard short-context rates",
+    "actual_billed_cost": "not_collected",
+    "embedding_cost_and_tokens": "not_collected; search calls are not proof of new embedding billing"
+  },
+  "interpretation": {
+    "observed_conversion_to_verbatim_quote": 3,
+    "observed_correction_of_actually_missing_conditions": 0,
+    "correct_paraphrases_triggering_reconsideration": 3,
+    "three_samples_do_not_establish_general_reliability": true
+  },
+  "raw_hashes": {
+    "plan.json": "42958c26626372ce6cfba7360f847e3093d4d690bdcc205b1ec82c9150ab0da7",
+    "run-1.json": "35402942a7e9a5a744b5d00eabeb54b86157edc705e5ea27ae9852dca2fbea56",
+    "run-2.json": "1199b8f3121f46ff8fa0efbee2d2353563e74e5a252cbe205be2d185900af534",
+    "run-3.json": "0b8844a0209a9376962abeb6963ab13aec98a733b3014d9dea835e237f3df159"
+  }
+}
