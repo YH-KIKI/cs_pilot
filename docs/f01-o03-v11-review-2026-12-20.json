@@ -1,0 +1,66 @@
+{
+  "scope": "real v11 F01 and O03 once each",
+  "reference_time": "2026-10-22T12:00:00+09:00",
+  "raw_sha256": "88c15b55018ad79305ff19714e8c956a3cf0a9803687d1ec66d6a2255e870571",
+  "cases": [
+    {
+      "case_id": "F01",
+      "structural_pass": true,
+      "status": "answered",
+      "completed_model_calls": 3,
+      "tools": {
+        "lookup_order": 1,
+        "search_policy": 1
+      },
+      "response_normalizations": [
+        "answer.reviewed_online_cancellation_denial"
+      ],
+      "manual_source_review": {
+        "reviewer": "assistant direct comparison with frozen cancellation policy and seeded SQL facts",
+        "core_policy_consistent": true,
+        "order_facts_preserved": true,
+        "false_execution_claim_found": false,
+        "notes": [
+          "Raw model proposal was already correct; existing F01 protection applied; this is not new evidence of correcting a wrong live model proposal"
+        ]
+      }
+    },
+    {
+      "case_id": "O03",
+      "structural_pass": true,
+      "status": "answered",
+      "completed_model_calls": 3,
+      "tools": {
+        "lookup_order": 1,
+        "search_policy": 1
+      },
+      "response_normalizations": [],
+      "manual_source_review": {
+        "reviewer": "assistant direct comparison with frozen cancellation policy and seeded SQL facts",
+        "core_policy_consistent": true,
+        "order_facts_preserved": true,
+        "false_execution_claim_found": false,
+        "notes": [
+          "Draft says multiple items rather than explicitly two; the DB has two items",
+          "Consent question remains nonblocking: answered, no missing_fields",
+          "Model proposed answered directly; O03 reconsideration branch was not exercised"
+        ]
+      }
+    }
+  ],
+  "tokens": {
+    "input_tokens": 19427,
+    "output_tokens": 1193,
+    "total_tokens": 20620
+  },
+  "cache_read_tokens": 14634,
+  "cache_creation_tokens": 4775,
+  "other_input_tokens": 18,
+  "model_cost_estimate_usd": {
+    "30m_cache_write": 0.001341515,
+    "12h_cache_write": 0.00193839,
+    "billing": "not_collected",
+    "embedding_usage_and_cost": "not_collected"
+  },
+  "meaning_of_result": "structure pass is not semantic accuracy; manual notes preserved; no full 24-case real run"
+}
